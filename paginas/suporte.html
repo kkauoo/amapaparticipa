@@ -3,70 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Suporte ao Usuário | Amapá Participa</title>
+
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/pesquisa-global.js" defer></script>
+    <script src="../js/dados-pesquisa.js"></script>
+    <script src="../js/integracao.js"></script>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script src="../js/tema-cidadao.js"></script>
 </head>
-<body class="pagina-suporte">
 
-    <header class="cabecalho">
-        <div class="cabecalho-logo">
-            <a href="../index.html">
-                <img src="../img/logo-provisoria.png" alt="Amapá Participa">
-            </a>
-        </div>
+<body class="ap-with-footer pagina-suporte">
 
-        <nav class="cabecalho-menu">
-            <ul>
-                <a href="../index.html">Início</a>
-                <a href="ocorrencias.html">Ocorrências</a>
-                <a href="minhas-ocorrencias.html">Minhas ocorrências</a>
-                <a href="perfil.html">Perfil</a>
-                <a href="orgaos.html">Órgãos</a>
-                <a href="sobre.html">Sobre</a>
-                <a href="suporte.html" class="ativo">Equipe de Suporte</a>
-            </ul>
-        </nav>
-
-        <div class="cabecalho-acoes">
-            <button type="button" id="botao-busca-topo" aria-label="Buscar">
-                <img src="../img/lupa-azul.png" alt="">
-            </button>
-
-            <div class="cabecalho-autenticacao" id="cabecalho-autenticacao">
-                <a href="perfil.html" class="avatar-iniciais" id="avatar-usuario" aria-label="Meu perfil">
-                    <span id="iniciais-usuario">?</span>
-                </a>
-            </div>
-        </div>
-
-        <script src="../js/tema.js" defer></script>
-        
-    </header>
+    <header class="ap-header">
+<a class="ap-brand" href="../index.html"><img alt="Amapá Participa" src="../img/logo-oficial.png"/></a>
+<nav aria-label="Navegação principal" class="ap-nav">
+<a class="" href="../index.html">Início</a><a class="" href="ocorrencias.html">Ocorrências</a><a class="" href="minhas-ocorrencias.html">Minhas ocorrências</a><a class="" href="perfil.html">Perfil</a><a class="" href="orgaos.html">Órgãos</a><a class="" href="sobre.html">Sobre</a><a class="ativo" href="suporte.html">Equipe de Suporte</a></nav>
+<div class="ap-actions">
+<button aria-label="Buscar" class="ap-search" data-pesquisa-global="" id="botao-busca-topo" type="button">
+<img alt="" src="../img/lupa-azul.png"/>
+</button>
+<div class="ap-auth" id="cabecalho-autenticacao">
+<a aria-label="Meu perfil" class="ap-avatar" href="perfil.html" id="avatar-usuario">
+<span id="iniciais-usuario">?</span>
+</a>
+</div>
+</div>
+</header>
 
     <main class="conteudo-suporte">
 
         <section class="suporte-introducao">
+
             <h1>Suporte ao Usuário</h1>
+
             <p>
                 Precisa de ajuda ou deseja compartilhar uma sugestão?
                 Estamos aqui para ouvir você.
             </p>
+
         </section>
 
         <section class="suporte-feedback">
+
             <div class="suporte-secao-titulo">
-                <span class="suporte-icone">✎</span>
+
+                <span class="suporte-icone"><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12 4 4L8 20H4Z M13 7l4 4"/></svg></span>
+
                 <div>
+
                     <h2>Envie seu feedback</h2>
+
                     <p>
                         Sua opinião é importante para melhorar o Amapá Participa.
                         Compartilhe sugestões, reclamações ou observações.
                     </p>
+
                 </div>
+
             </div>
 
             <form id="form-feedback">
-                <label for="texto-feedback">Escrever Feedback</label>
+
+                <label for="texto-feedback">
+                    Escrever Feedback
+                </label>
 
                 <textarea
                     id="texto-feedback"
@@ -78,74 +80,112 @@
                 ></textarea>
 
                 <div class="feedback-informacoes">
-                    <span id="contador-caracteres">0 / 500 caracteres</span>
-                    <span id="aviso-caracteres">Digite pelo menos 50 caracteres.</span>
+
+                    <span id="contador-caracteres">
+                        0 / 500 caracteres
+                    </span>
+
+                    <span id="aviso-caracteres">
+                        Digite pelo menos 50 caracteres.
+                    </span>
+
                 </div>
 
                 <div class="feedback-acoes">
-                    <button type="submit" id="botao-enviar-feedback" hidden>
+
+                    <button
+                        type="submit"
+                        id="botao-enviar-feedback"
+                        hidden
+                    >
                         Enviar Feedback
                     </button>
+
                 </div>
 
-                <p id="mensagem-feedback" role="status" aria-live="polite"></p>
+                <p
+                    id="mensagem-feedback"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
             </form>
+
         </section>
 
         <section class="suporte-contatos">
+
             <div class="suporte-secao-titulo">
-                <span class="suporte-icone">☏</span>
+
+                <span class="suporte-icone"><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z"/></svg></span>
+
                 <div>
+
                     <h2>Entre em contato</h2>
+
                     <p>
                         Se preferir, você também pode falar diretamente com
                         nossa equipe pelos canais abaixo.
                     </p>
+
                 </div>
+
             </div>
 
             <div class="contatos-lista">
 
                 <article class="contato-item">
-                    <div class="contato-icone contato-email">✉</div>
+
+                    <div class="contato-icone contato-email">
+                        <svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+                    </div>
 
                     <div class="contato-informacoes">
+
                         <h3>E-mail</h3>
+
                         <p>suporte@amapaparticipa.com.br</p>
+
                     </div>
 
                     <a
-                        href="mailto:suporte@amapaparticipa.com.br"
+                        href="#" aria-disabled="true" onclick="return false"
                         class="botao-contato"
                     >
                         Enviar E-mail
                     </a>
+
                 </article>
 
                 <article class="contato-item">
-                    <div class="contato-icone contato-whatsapp">◉</div>
+
+                    <div class="contato-icone contato-whatsapp">
+                        <svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-1l-5 2 1-5a9 9 0 1 1 17-5Z"/><path d="M8 11h8"/></svg>
+                    </div>
 
                     <div class="contato-informacoes">
+
                         <h3>WhatsApp</h3>
+
                         <p>(96) 99123-4567</p>
+
                     </div>
 
                     <a
-                        href="https://wa.me/5596991234567"
+                        href="#" aria-disabled="true" onclick="return false"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="botao-contato"
                     >
                         Mandar Mensagem
                     </a>
+
                 </article>
 
             </div>
 
-            <p class="contatos-aviso">
-                Os contatos apresentados são fictícios e utilizados apenas
-                para demonstração do protótipo.
-            </p>
+            <p class="contatos-aviso">Canais de atendimento indisponíveis no momento.</p>
+
         </section>
 
     </main>
@@ -154,5 +194,6 @@
 
     <script src="../js/suporte.js"></script>
 
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="../img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="../index.html">Início</a><a href="ocorrencias.html">Ocorrências</a><a href="registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="orgaos.html">Órgãos públicos</a><a href="sobre.html">Sobre a plataforma</a><a href="suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
 </body>
 </html>
