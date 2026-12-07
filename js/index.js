@@ -1,150 +1,87 @@
-const detalhes = document.getElementById("detalhes");
-
-const idOcorrencia =
-    new URLSearchParams(location.search).get("id") ||
-    localStorage.getItem("ocorrenciaSelecionada");
-
-const ocorrenciasSalvas =
-    localStorage.getItem("ocorrencias") ||
-    JSON.stringify(window.DadosPesquisa.ocorrencias);
-
-const nomesCategorias = {
-    "infraestrutura": "Infraestrutura viária",
-    "saneamento": "Saneamento e drenagem",
-    "meio-ambiente": "Meio ambiente (legado)",
-    "iluminacao-publica": "Iluminação pública",
-    "transporte": "Infraestrutura de transporte",
-    "limpeza-urbana": "Limpeza urbana",
-    "espacos-publicos": "Conservação de espaços públicos",
-    "outros": "Outros (legado)"
-};
-
-const nomesStatus = {
-    "pendente": "Pendente",
-    "em-analise": "Em análise",
-    "encaminhada": "Encaminhada",
-    "em-andamento": "Em andamento",
-    "resolvida": "Resolvida",
-    "recusada": "Recusada"
-};
-
-if (!idOcorrencia || !ocorrenciasSalvas) {
-
-    detalhes.innerHTML = `
-        <div class="mensagem-erro">
-            <h1>Ocorrência não encontrada</h1>
-
-            <p>
-                Não foi possível encontrar os dados desta ocorrência.
-            </p>
-        </div>
-    `;
-
-} else {
-
-    let ocorrencias = [];
-
+function carregarUsuarios() {
     try {
+        const dados = localStorage.getItem("usuarios");
+        return dados ? JSON.parse(dados) : [];
+    } catch (erro) {
+        console.error("Erro ao carregar usuários:", erro);
+        return [];
+    }
+}
 
-        const dados = JSON.parse(ocorrenciasSalvas);
+function obterUsuarioAtual() {
+    const emailLogado = sessionStorage.getItem("usuarioLogado");
 
-        ocorrencias = Array.isArray(dados) ? dados : [];
-
-    } catch {
-
-        ocorrencias = [];
+    if (!emailLogado) {
+        return null;
     }
 
-    const ocorrencia = ocorrencias.find(function (item) {
+    const usuarios = carregarUsuarios();
 
-        return String(item.id) === String(idOcorrencia);
+    return usuarios.find(function (usuario) {
+        return (
+            usuario.email &&
+            usuario.email.trim().toLowerCase() ===
+            emailLogado.trim().toLowerCase()
+        );
+    }) || null;
+}
 
-    });
+function obterIniciais(nome) {
+    if (!nome || typeof nome !== "string") {
+        return "?";
+    }
 
-    if (!ocorrencia || (ocorrencia.status === "recusada" && !AP.ehAutor(ocorrencia) && !AP.administrativo())) {
+    const partes = nome.trim().split(/\s+/).filter(Boolean);
 
-        detalhes.innerHTML = `
-            <div class="mensagem-erro">
-                <h1>Ocorrência não encontrada</h1>
+    if (partes.length === 0) {
+        return "?";
+    }
 
-                <p>
-                    Não foi possível encontrar os dados desta ocorrência.
-                </p>
-            </div>
-        `;
+    if (partes.length === 1) {
+        return partes[0].slice(0, 2).toUpperCase();
+    }
 
+    return (
+        partes[0][0] +
+        partes[partes.length - 1][0]
+    ).toUpperCase();
+}
+
+function atualizarCabecalho() {
+    const autenticacao = document.getElementById("cabecalho-autenticacao");
+    const avatar = document.getElementById("avatar-usuario");
+    const iniciais = document.getElementById("iniciais-usuario");
+
+    if (!autenticacao || !avatar || !iniciais) {
+        console.error("Elementos do avatar não encontrados no index.html.");
+        return;
+    }
+
+    const usuario = obterUsuarioAtual();
+
+    if (usuario) {
+        autenticacao.hidden = true;
+        avatar.hidden = false;
+
+        iniciais.textContent = obterIniciais(usuario.nome);
+
+        avatar.setAttribute(
+            "aria-label",
+            "Acessar perfil de " + usuario.nome
+        );
+
+        avatar.setAttribute(
+            "title",
+            "Meu perfil: " + usuario.nome
+        );
     } else {
-
-        const primeiraFoto =
-            ocorrencia.fotos &&
-            ocorrencia.fotos.length > 0
-                ? ocorrencia.fotos[0]
-                : "";
-
-        const artigo = document.createElement("article");
-
-        artigo.className = "detalhes-card";
-
-        if (primeiraFoto) {
-
-            const imagem = document.createElement("img");
-
-            imagem.src = primeiraFoto;
-
-            imagem.className = "detalhes-imagem";
-
-            imagem.alt = ocorrencia.titulo;
-
-            artigo.appendChild(imagem);
-        }
-
-        const titulo = document.createElement("h1");
-
-        titulo.textContent = ocorrencia.titulo;
-
-        artigo.appendChild(titulo);
-
-        function adicionarInformacao(rotulo, valor) {
-
-            const paragrafo = document.createElement("p");
-
-            const destaque = document.createElement("strong");
-
-            destaque.textContent = rotulo + ": ";
-
-            paragrafo.appendChild(destaque);
-
-            paragrafo.appendChild(
-                document.createTextNode(valor)
-            );
-
-            artigo.appendChild(paragrafo);
-        }
-
-        adicionarInformacao(
-            "Categoria",
-            nomesCategorias[ocorrencia.categoria] || "Outros"
-        );
-
-        adicionarInformacao(
-            "Localização",
-            ocorrencia.local || "Não informada"
-        );
-
-        adicionarInformacao(
-            "Descrição",
-            ocorrencia.descricao || "Não informada"
-        );
-
-        adicionarInformacao(
-            "Status",
-            nomesStatus[ocorrencia.status] || "Pendente"
-        );
-
-        adicionarInformacao("Protocolo", ocorrencia.protocolo || "Não informado");
-        if (ocorrencia.orgao) adicionarInformacao("Órgão responsável", ocorrencia.orgao);
-        if (ocorrencia.status === "recusada" && (AP.ehAutor(ocorrencia) || AP.administrativo())) adicionarInformacao("Justificativa", ocorrencia.justificativa || "Não informada");
-
-        detalhes.replaceChildren(artigo);
+        autenticacao.hidden = false;
+        avatar.hidden = true;
     }
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", atualizarCabecalho);
+} else {
+    atualizarCabecalho();
 }
