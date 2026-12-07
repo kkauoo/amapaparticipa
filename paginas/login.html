@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 
 <head>
@@ -8,146 +7,224 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login</title>
+    <title>Minhas ocorrências - Amapá Participa</title>
 
     <link rel="stylesheet" href="../css/style.css">
 
+    <script src="../js/pesquisa-global.js" defer></script>
+
+    <script src="../js/dados-pesquisa.js"></script>
+    <script src="../js/integracao.js"></script>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script src="../js/tema-cidadao.js"></script>
 </head>
 
-<body class="pagina-login">
+<body class="ap-with-footer pagina-minhas-ocorrencias">
 
-    <main class="login-container">
+    <header class="ap-header">
+<a class="ap-brand" href="../index.html"><img alt="Logo Amapá Participa" src="../img/logo-oficial.png"/></a>
+<nav aria-label="Navegação principal" class="ap-nav">
+<a class="" href="../index.html">Início</a><a class="" href="ocorrencias.html">Ocorrências</a><a class="ativo" href="minhas-ocorrencias.html">Minhas ocorrências</a><a class="" href="perfil.html">Perfil</a><a class="" href="orgaos.html">Órgãos</a><a class="" href="sobre.html">Sobre</a><a class="" href="suporte.html">Equipe de Suporte</a></nav>
+<div class="ap-actions">
+<button aria-label="Pesquisar" class="ap-search" data-pesquisa-global="" type="button">
+<img alt="" src="../img/lupa-azul.png"/>
+</button>
+<a aria-label="Meu perfil" class="ap-avatar" href="perfil.html" id="avatar-usuario-topo">
+                --
+            </a>
+</div>
+</header>
 
-        <section class="banner">
+    <div class="perfil-layout">
 
-            <img src="../img/teladelogin.png" alt="Amapá Participa">
+        <aside class="perfil-sidebar">
 
-        </section>
+            <div class="perfil-sidebar-usuario">
 
-        <section class="login-area">
+                <div
+                    class="perfil-avatar"
+                    id="avatar-usuario-sidebar"
+                >
+                    --
+                </div>
 
-            <div class="login-box">
+                <div>
 
-                <h1>Acesse sua conta</h1>
+                    <strong>Minha conta</strong>
 
-                <div class="tabs">
-
-                    <button class="tab active">
-                        E-mail ou CPF
-                    </button>
-
-                    <a href="cadastro.html" class="tab">
-                        Criar conta
-                    </a>
+                    <p>Amapá Participa</p>
 
                 </div>
 
-                <form id="form-login">
+            </div>
 
-                    <div class="input-group">
+            <nav class="perfil-sidebar-menu">
 
-                        <label for="identificador">
-                            E-mail ou CPF
-                        </label>
+                <a href="perfil.html">
 
-                        <div class="input-box">
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></span>
 
-                            <img
-                                src="../img/usuario.png"
-                                alt="Usuário"
-                                class="input-icon"
-                            >
+                    Meu perfil
 
-                            <input
-                                type="text"
-                                id="identificador"
-                                placeholder="Digite seu e-mail ou CPF"
-                            >
+                </a>
 
-                        </div>
+                <a
+                    href="minhas-ocorrencias.html"
+                    class="ativo"
+                >
 
-                    </div>
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h6"/></svg></span>
 
-                    <div class="input-group">
+                    Minhas ocorrências
 
-                        <label for="senha">
-                            Senha
-                        </label>
+                </a>
 
-                        <div class="input-box">
+                <a href="configuracoes.html">
 
-                            <img
-                                src="../img/cadeado.png"
-                                alt="Senha"
-                                class="input-icon"
-                            >
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="8"/></svg></span>
 
-                            <input
-                                type="password"
-                                id="senha"
-                                placeholder="Digite sua senha"
-                            >
+                    Configurações
 
-                            <img
-                                src="../img/olhofechado.png"
-                                alt="Mostrar senha"
-                                class="password-icon"
-                                id="mostrar-senha"
-                            >
+                </a>
 
-                        </div>
+                <a href="#" id="botao-sair">
 
-                    </div>
+                    <span>↪</span>
 
-                    <div class="login-options">
+                    Sair da conta
 
-                        <label class="remember">
+                </a>
 
-                            <input type="checkbox" id="lembrar-mim">
+            </nav>
 
-                            <span>
-                                Lembrar de mim
-                            </span>
+        </aside>
 
-                        </label>
+        <main class="minhas-conteudo">
 
-                        <a href="#">
-                            Esqueceu sua senha?
-                        </a>
+            <div class="minhas-cabecalho">
 
-                    </div>
+                <div>
 
-                    <button
-                        type="submit"
-                        class="login-button"
-                    >
-                        Entrar
-                    </button>
+                    <h1>Minhas ocorrências</h1>
 
-                </form>
+                    <p>
+                        Acompanhe os problemas que você registrou.
+                    </p>
 
-                <p class="register-text">
+                </div>
 
-                    Não tem uma conta?
-
-                    <a href="cadastro.html">
-                        Cadastre-se
-                    </a>
-
-                </p>
+                <a
+                    href="registrar-ocorrencia.html"
+                    class="botao-registrar"
+                >
+                    + Registrar ocorrência
+                </a>
 
             </div>
 
-        </section>
+            <section class="minhas-resumo">
 
-    </main>
+                <div class="minhas-resumo-card">
 
-    <script src="../js/login.js"></script>
+                    <span>Total de ocorrências</span>
+
+                    <strong id="total-ocorrencias">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="minhas-resumo-card">
+
+                    <span>Em andamento</span>
+
+                    <strong id="total-andamento">
+                        0
+                    </strong>
+
+                </div>
+
+                <div class="minhas-resumo-card">
+
+                    <span>Resolvidas</span>
+
+                    <strong id="total-resolvidas">
+                        0
+                    </strong>
+
+                </div>
+
+            </section>
+
+            <section class="minhas-listagem">
+
+                <div class="minhas-listagem-cabecalho">
+
+                    <h2>Ocorrências registradas</h2>
+
+                    <p>
+                        Consulte os detalhes e acompanhe o andamento
+                        dos seus registros.
+                    </p>
+
+                </div>
+
+                <div
+                    class="minhas-filtros"
+                    aria-label="Filtrar ocorrências"
+                >
+
+                    <button
+                        type="button"
+                        class="filtro-minhas ativo"
+                        data-status="todas"
+                    >
+                        Todas
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filtro-minhas"
+                        data-status="andamento"
+                    >
+                        Em andamento
+                    </button>
+
+                    <button
+                        type="button"
+                        class="filtro-minhas"
+                        data-status="resolvida"
+                    >
+                        Resolvidas
+                    </button>
+
+                </div>
+
+                <section
+                    id="lista-minhas-ocorrencias"
+                    class="minhas-lista"
+                    aria-live="polite"
+                ></section>
+
+                <p
+                    id="minhas-mensagem-vazia"
+                    class="mensagem-vazia"
+                    hidden
+                >
+                    Você ainda não registrou ocorrências nesta conta.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/minhas-ocorrencias.js"></script>
 
     <script src="../js/vlibras.js" defer></script>
 
-    <script src="../js/tema.js" defer></script>
-
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="../img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="../index.html">Início</a><a href="ocorrencias.html">Ocorrências</a><a href="registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="orgaos.html">Órgãos públicos</a><a href="sobre.html">Sobre a plataforma</a><a href="suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
 </body>
 
 </html>
