@@ -1,87 +1,72 @@
-function carregarUsuarios() {
-    try {
-        const dados = localStorage.getItem("usuarios");
-        return dados ? JSON.parse(dados) : [];
-    } catch (erro) {
-        console.error("Erro ao carregar usuários:", erro);
-        return [];
-    }
-}
+const formulario = document.getElementById("form-login");
+const identificador = document.getElementById("identificador");
+const senha = document.getElementById("senha");
+const mostrarSenha = document.getElementById("mostrar-senha");
 
-function obterUsuarioAtual() {
-    const emailLogado = sessionStorage.getItem("usuarioLogado");
+function encontrarUsuario(valor) {
+    const usuariosSalvos = localStorage.getItem("usuarios");
 
-    if (!emailLogado) {
+    if (!usuariosSalvos) {
         return null;
     }
 
-    const usuarios = carregarUsuarios();
+    let usuarios;
+
+    try {
+        usuarios = JSON.parse(usuariosSalvos);
+    } catch {
+        return null;
+    }
+
+    if (!Array.isArray(usuarios)) {
+        return null;
+    }
+
+    const valorNormalizado = valor.trim().toLowerCase();
+    const cpfNormalizado = valor.replace(/\D/g, "");
 
     return usuarios.find(function (usuario) {
         return (
-            usuario.email &&
-            usuario.email.trim().toLowerCase() ===
-            emailLogado.trim().toLowerCase()
+            usuario.email.toLowerCase() === valorNormalizado ||
+            (cpfNormalizado.length === 11 && String(usuario.cpf || "").replace(/\D/g, "") === cpfNormalizado)
         );
-    }) || null;
+    });
 }
 
-function obterIniciais(nome) {
-    if (!nome || typeof nome !== "string") {
-        return "?";
-    }
+formulario.addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    const partes = nome.trim().split(/\s+/).filter(Boolean);
+    const valorIdentificador = identificador.value.trim();
+    const valorSenha = senha.value;
 
-    if (partes.length === 0) {
-        return "?";
-    }
+    const usuario = encontrarUsuario(valorIdentificador);
 
-    if (partes.length === 1) {
-        return partes[0].slice(0, 2).toUpperCase();
-    }
-
-    return (
-        partes[0][0] +
-        partes[partes.length - 1][0]
-    ).toUpperCase();
-}
-
-function atualizarCabecalho() {
-    const autenticacao = document.getElementById("cabecalho-autenticacao");
-    const avatar = document.getElementById("avatar-usuario");
-    const iniciais = document.getElementById("iniciais-usuario");
-
-    if (!autenticacao || !avatar || !iniciais) {
-        console.error("Elementos do avatar não encontrados no index.html.");
+    if (!usuario) {
+        alert("Conta não cadastrada.");
         return;
     }
 
-    const usuario = obterUsuarioAtual();
-
-    if (usuario) {
-        autenticacao.hidden = true;
-        avatar.hidden = false;
-
-        iniciais.textContent = obterIniciais(usuario.nome);
-
-        avatar.setAttribute(
-            "aria-label",
-            "Acessar perfil de " + usuario.nome
-        );
-
-        avatar.setAttribute(
-            "title",
-            "Meu perfil: " + usuario.nome
-        );
-    } else {
-        autenticacao.hidden = false;
-        avatar.hidden = true;
+    if (valorSenha !== usuario.senha) {
+        alert("Informações incorretas ou inválidas.");
+        return;
     }
-}
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", atualizarCabecalho);
-} else {
-    atualizarCabecalho();
-}
+    sessionStorage.setItem("usuarioLogado", usuario.email);
+
+
+    alert("Login realizado com sucesso!");
+
+    window.location.href = AP.destino(usuario);
+});
+
+mostrarSenha.addEventListener("click", function () {
+    if (senha.type === "password") {
+        senha.type = "text";
+        mostrarSenha.src = "../img/olhoaberto.png";
+        mostrarSenha.alt = "Ocultar senha";
+    } else {
+        senha.type = "password";
+        mostrarSenha.src = "../img/olhofechado.png";
+        mostrarSenha.alt = "Mostrar senha";
+    }
+});
