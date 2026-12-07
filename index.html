@@ -1,59 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Amapá Participa</title>
+
     <link rel="stylesheet" href="css/style.css">
     <script src="js/index.js" defer></script>
+    <script src="js/pesquisa-global.js" defer></script>
+    <script src="js/dados-pesquisa.js"></script>
+    <script src="js/integracao.js"></script>
+<link rel="icon" href="img/favicon.png" type="image/png">
+<script src="js/tema-cidadao.js"></script>
 </head>
-<body class="pagina-inicial">
 
-    <header class="cabecalho">
-        <a href="index.html" class="cabecalho-logo">
-            <img src="img/logo-provisoria.png" alt="Amapá Participa">
-        </a>
+<body class="ap-with-footer pagina-inicial">
 
-        <nav class="cabecalho-menu">
-            <ul>
-                <a href="index.html" class="ativo">Início</a>
-                <a href="paginas/ocorrencias.html">Ocorrências</a>
-                <a href="paginas/minhas-ocorrencias.html">Minhas ocorrências</a>
-                <a href="paginas/perfil.html">Perfil</a>
-                <a href="paginas/orgaos.html">Órgãos</a>
-                <a href="paginas/sobre.html">Sobre</a>
-                <a href="paginas/suporte.html">Equipe de Suporte</a>
-            </ul>
-        </nav>
-
-        <div class="cabecalho-acoes">
-            <button type="button" class="acao-pesquisa" id="botao-pesquisa" aria-label="Pesquisar">
-                <img src="img/lupa-azul.png" alt="">
-            </button>
-
-            <div class="cabecalho-autenticacao" id="cabecalho-autenticacao">
-                <a href="paginas/login.html" class="acao-entrar">Entrar</a>
-                <a href="paginas/cadastro.html" class="acao-cadastrar">Cadastrar</a>
-            </div>
-
-            <a href="paginas/perfil.html"
-               class="avatar-iniciais"
-               id="avatar-usuario"
-               aria-label="Acessar perfil"
-               title="Meu perfil"
-               hidden>
-                <span id="iniciais-usuario">?</span>
-            </a>
-        </div>
-
-        <script src="js/tema.js" defer></script>
-        
-    </header>
+    <header class="ap-header">
+<a class="ap-brand" href="index.html"><img alt="Amapá Participa" src="img/logo-oficial.png"/></a>
+<nav aria-label="Navegação principal" class="ap-nav">
+<a class="ativo" href="index.html">Início</a><a class="" href="paginas/ocorrencias.html">Ocorrências</a><a class="" href="paginas/minhas-ocorrencias.html">Minhas ocorrências</a><a class="" href="paginas/perfil.html">Perfil</a><a class="" href="paginas/orgaos.html">Órgãos</a><a class="" href="paginas/sobre.html">Sobre</a><a class="" href="paginas/suporte.html">Equipe de Suporte</a></nav>
+<div class="ap-actions">
+<button aria-label="Pesquisar" class="ap-search" data-pesquisa-global="" id="botao-pesquisa" type="button">
+<img alt="" src="img/lupa-azul.png"/>
+</button>
+<div class="ap-auth" id="cabecalho-autenticacao">
+<a class="acao-entrar" href="paginas/login.html">
+                    Entrar
+                </a>
+<a class="acao-cadastrar" href="paginas/cadastro.html">
+                    Cadastrar
+                </a>
+</div>
+<a aria-label="Acessar perfil" class="ap-avatar" hidden="" href="paginas/perfil.html" id="avatar-usuario" title="Meu perfil">
+<span id="iniciais-usuario">?</span>
+</a>
+</div>
+</header>
 
     <main>
+
         <section class="hero">
+
             <div class="hero-texto">
+
                 <h1 class="hero-titulo">
                     Sua participação transforma
                     <span class="titulo-verde">o Amapá.</span>
@@ -66,45 +57,50 @@
                 </p>
 
                 <div class="hero-botoes">
-                    <a href="paginas/registrar-ocorrencia.html" class="botao-registrar">
+
+                    <a
+                        href="paginas/registrar-ocorrencia.html"
+                        class="botao-registrar"
+                    >
                         Registrar ocorrência
                     </a>
 
-                    <a href="paginas/ocorrencias.html" class="botao-ver-ocorrencias">
+                    <a
+                        href="paginas/ocorrencias.html"
+                        class="botao-ver-ocorrencias"
+                    >
                         Ver ocorrências
                     </a>
+
                 </div>
+
             </div>
 
             <div class="hero-imagem">
+
                 <div class="detalhe-amarelo"></div>
 
                 <div class="imagem-macapa">
-                    <img src="img/macapabanner.png" alt="Paisagem urbana do Amapá">
+
+                    <img
+                        src="img/macapabanner.png"
+                        alt="Paisagem urbana do Amapá"
+                    >
+
                 </div>
 
                 <div class="detalhe-verde"></div>
+
             </div>
+
         </section>
 
-        <section class="sobre" id="sobre">
-            <div class="sobre-conteudo">
-                <h2>Sobre o Amapá Participa</h2>
-                <p>
-                    O Amapá Participa é uma plataforma que incentiva
-                    os cidadãos a registrar e acompanhar problemas
-                    encontrados em suas comunidades.
-                </p>
-                <p>
-                    A participação da população ajuda a dar visibilidade
-                    às ocorrências e contribui para a construção de
-                    comunidades melhores.
-                </p>
-            </div>
-        </section>
+
     </main>
-    
+
     <script src="js/vlibras.js" defer></script>
 
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="index.html">Início</a><a href="paginas/ocorrencias.html">Ocorrências</a><a href="paginas/registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="paginas/orgaos.html">Órgãos públicos</a><a href="paginas/sobre.html">Sobre a plataforma</a><a href="paginas/suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
 </body>
+
 </html>
