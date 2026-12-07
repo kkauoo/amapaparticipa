@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pesquisa global - Amapá Participa</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/dados-pesquisa.js"></script>
+
+    <script src="../js/indice-paginas.js" defer></script>
+
+    <script src="../js/pesquisa-global.js" defer></script>
+
+    <script src="../js/resultados-pesquisa.js" defer></script>
+
+    <script src="../js/vlibras.js" defer></script>
+    <script src="../js/integracao.js"></script>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script src="../js/tema-cidadao.js"></script>
+</head>
+
+<body class="ap-with-footer pagina-pesquisa-global">
+
+    <header class="ap-header">
+<a class="ap-brand" href="../index.html"><img alt="Amapá Participa" src="../img/logo-oficial.png"/></a>
+<nav aria-label="Navegação principal" class="ap-nav">
+<a class="" href="../index.html">Início</a><a class="" href="ocorrencias.html">Ocorrências</a><a class="" href="minhas-ocorrencias.html">Minhas ocorrências</a><a class="" href="perfil.html">Perfil</a><a class="" href="orgaos.html">Órgãos</a><a class="" href="sobre.html">Sobre</a><a class="" href="suporte.html">Equipe de Suporte</a></nav>
+<div class="ap-actions"><button aria-label="Pesquisar" class="ap-search" data-pesquisa-global="" id="botao-pesquisa" type="button">
+<img alt="" src="../img/lupa-azul.png"/>
+</button><a aria-label="Meu perfil" class="ap-avatar" href="perfil.html">?</a></div>
+</header>
+
+    <main class="pesquisa-resultados">
+
+        <h1>Resultados da pesquisa</h1>
+
+        <form
+            id="form-pesquisa-resultados"
+            class="pesquisa-form"
+            action="resultados-pesquisa.html"
+            method="get"
+        >
+
+            <label for="busca-global">
+                Pesquisar no sistema
+            </label>
+
+            <div>
+
+                <input
+                    type="search"
+                    id="busca-global"
+                    name="q"
+                    maxlength="200"
+                    placeholder="Digite sua pesquisa"
+                    required
+                >
+
+                <button type="submit">
+                    Pesquisar
+                </button>
+
+            </div>
+
+        </form>
+
+        <div
+            class="pesquisa-filtros"
+            role="group"
+            aria-label="Filtrar resultados"
+        >
+
+            <button
+                type="button"
+                data-tipo="todos"
+                aria-pressed="true"
+            >
+                Todos
+            </button>
+
+            <button
+                type="button"
+                data-tipo="ocorrencias"
+                aria-pressed="false"
+            >
+                Ocorrências
+            </button>
+
+            <button
+                type="button"
+                data-tipo="minhas"
+                aria-pressed="false"
+            >
+                Minhas ocorrências
+            </button>
+
+            <button
+                type="button"
+                data-tipo="orgaos"
+                aria-pressed="false"
+            >
+                Órgãos
+            </button>
+
+            <button
+                type="button"
+                data-tipo="paginas"
+                aria-pressed="false"
+            >
+                Páginas
+            </button>
+
+        </div>
+
+        <p
+            id="pesquisa-contagem"
+            role="status"
+        ></p>
+
+        <section
+            id="pesquisa-lista"
+            aria-label="Resultados encontrados"
+        ></section>
+
+    </main>
+
+<script>document.querySelector(".ap-avatar").textContent = (sessionStorage.getItem("usuarioLogado") || "?").slice(0,2).toUpperCase();</script>
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="../img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="../index.html">Início</a><a href="ocorrencias.html">Ocorrências</a><a href="registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="orgaos.html">Órgãos públicos</a><a href="sobre.html">Sobre a plataforma</a><a href="suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
+</body>
+
+</html>
