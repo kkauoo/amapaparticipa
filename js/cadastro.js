@@ -4,7 +4,6 @@ const cpf = document.getElementById("cpf");
 const email = document.getElementById("email");
 const telefone = document.getElementById("telefone");
 const senha = document.getElementById("senha");
-const termos = document.getElementById("termos");
 const mostrarSenha = document.getElementById("mostrar-senha");
 
 const requisitoTamanho = document.getElementById("requisito-tamanho");
@@ -15,7 +14,11 @@ const requisitoEspecial = document.getElementById("requisito-especial");
 const requisitoEspaco = document.getElementById("requisito-espaco");
 
 nome.addEventListener("input", function () {
-    this.value = this.value.replace(/[^A-Za-zÀ-ÿ\s]/g, "");
+    this.value = this.value.replace(/[^\p{L} ]/gu, "").trimStart();
+});
+
+email.addEventListener("input", function () {
+    this.value = this.value.replace(/[^a-zA-Z0-9@._+-]/g, "");
 });
 
 cpf.addEventListener("input", function () {
@@ -49,7 +52,7 @@ telefone.addEventListener("input", function () {
 });
 
 senha.addEventListener("input", function () {
-    this.value = this.value.substring(0, 20);
+    this.value = this.value.replace(/[\s\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/gu, "").substring(0, 20);
 
     const valor = this.value;
 
@@ -65,6 +68,7 @@ senha.addEventListener("input", function () {
     requisitoMinuscula.classList.toggle("valido", possuiMinuscula);
     requisitoNumero.classList.toggle("valido", possuiNumero);
     requisitoEspecial.classList.toggle("valido", possuiEspecial);
+
     requisitoEspaco.classList.toggle(
         "valido",
         valor.length > 0 && !possuiEspaco
@@ -91,12 +95,12 @@ formulario.addEventListener("submit", function (event) {
     const emailNormalizado = email.value.trim().toLowerCase();
     const telefoneNormalizado = telefone.value.replace(/\D/g, "");
 
-    const nomeValido = /^[A-Za-zÀ-ÿ\s]+$/.test(nomeNormalizado);
+    const nomeValido = /^[\p{L} ]+$/u.test(nomeNormalizado);
 
     const cpfValido = cpfNormalizado.length === 11;
 
     const emailValido =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailNormalizado);
+        /^[a-zA-Z0-9_+-]+(?:\.[a-zA-Z0-9_+-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(emailNormalizado);
 
     const telefoneValido = telefoneNormalizado.length === 11;
 
@@ -113,17 +117,17 @@ formulario.addEventListener("submit", function (event) {
         possuiMinuscula &&
         possuiNumero &&
         possuiEspecial &&
-        !possuiEspaco;
+        !possuiEspaco &&
+        senha.value.length <= 20 &&
+        !/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u20E3]/u.test(senha.value);
 
-    const termosAceitos = termos.checked;
 
     if (
         !nomeValido ||
         !cpfValido ||
         !emailValido ||
         !telefoneValido ||
-        !senhaValida ||
-        !termosAceitos
+        !senhaValida
     ) {
         alert("Dados inválidos. Cadastro falhou.");
         return;
@@ -146,7 +150,7 @@ formulario.addEventListener("submit", function (event) {
     }
 
     const cpfDuplicado = usuarios.some(function (usuario) {
-        return usuario.cpf === cpfNormalizado;
+        return String(usuario.cpf || "").replace(/\D/g, "") === cpfNormalizado;
     });
 
     const emailDuplicado = usuarios.some(function (usuario) {
@@ -154,7 +158,7 @@ formulario.addEventListener("submit", function (event) {
     });
 
     const telefoneDuplicado = usuarios.some(function (usuario) {
-        return usuario.telefone === telefoneNormalizado;
+        return String(usuario.telefone || "").replace(/\D/g, "") === telefoneNormalizado;
     });
 
     if (cpfDuplicado || emailDuplicado || telefoneDuplicado) {
@@ -168,7 +172,8 @@ formulario.addEventListener("submit", function (event) {
         cpf: cpfNormalizado,
         email: emailNormalizado,
         telefone: telefoneNormalizado,
-        senha: senha.value
+        senha: senha.value,
+        perfil: "cidadao"
     };
 
     usuarios.push(usuario);
