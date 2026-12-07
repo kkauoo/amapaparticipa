@@ -1,88 +1,23 @@
-
-const ocorrenciasMock = [
-    {
-        id: 1,
-        titulo: "Buraco na via",
-        categoria: "infraestrutura",
-        local: "Centro",
-        data: "2026-09-04",
-        status: "em-analise",
-        descricao: "Buraco de grande dimensão localizado na via, dificultando a passagem de veículos e aumentando o risco de acidentes.",
-        autor: "Usuário demonstrativo",
-        fotos: ["../img/buraconavia.png"]
-    },
-    {
-        id: 2,
-        titulo: "Poste sem iluminação",
-        categoria: "iluminacao-publica",
-        local: "Novo Buritizal",
-        data: "2026-09-03",
-        status: "encaminhada",
-        descricao: "Poste de iluminação pública está sem funcionamento, deixando o trecho da via com pouca iluminação durante a noite.",
-        autor: "Usuário demonstrativo",
-        fotos: ["../img/poste.jpg"]
-    },
-    {
-        id: 3,
-        titulo: "Descarte irregular de lixo",
-        categoria: "meio-ambiente",
-        local: "Zona Norte",
-        data: "2026-09-02",
-        status: "em-atendimento",
-        descricao: "Foi identificado descarte irregular de lixo em uma área pública, causando acúmulo de resíduos e prejudicando o local.",
-        autor: "Usuário demonstrativo",
-        fotos: ["../img/descarte.jpg"]
-    },
-    {
-        id: 4,
-        titulo: "Ponto de ônibus danificado",
-        categoria: "transporte",
-        local: "Mecapá",
-        data: "2026-09-01",
-        status: "resolvida",
-        descricao: "Ponto de ônibus apresenta danos em sua estrutura, dificultando a utilização adequada pelos passageiros.",
-        autor: "Usuário demonstrativo",
-        fotos: ["../img/onibus.jpg"]
-    },
-    {
-        id: 5,
-        titulo: "Acúmulo de entulho",
-        categoria: "limpeza-urbana",
-        local: "Jardim Marco Zero",
-        data: "2026-08-31",
-        status: "registrada",
-        descricao: "Há acúmulo de entulho em uma área próxima à via, prejudicando a circulação e a organização do espaço.",
-        autor: "Usuário demonstrativo",
-        fotos: ["../img/entulho.jpg"]
-    },
-    {
-        id: 6,
-        titulo: "Calçada danificada",
-        categoria: "infraestrutura",
-        local: "Santa Rita",
-        data: "2026-08-28",
-        status: "em-atendimento",
-        descricao: "Trecho da calçada apresenta danos que dificultam a passagem de pedestres pelo local.",
-        autor: "Usuário demonstrativo",
-        fotos: ["../img/calcada.jpg"]
-    }
-];
+const ocorrenciasMock = window.DadosPesquisa.ocorrencias;
 
 const nomesCategorias = {
-    "infraestrutura": "Infraestrutura",
-    "meio-ambiente": "Meio ambiente",
+    "infraestrutura": "Infraestrutura viária",
+    "saneamento": "Saneamento e drenagem",
+    "meio-ambiente": "Meio ambiente (legado)",
     "iluminacao-publica": "Iluminação pública",
-    "transporte": "Transporte",
+    "transporte": "Infraestrutura de transporte",
     "limpeza-urbana": "Limpeza urbana",
-    "outros": "Outros"
+    "espacos-publicos": "Conservação de espaços públicos",
+    "outros": "Outros (legado)"
 };
 
 const nomesStatus = {
-    "registrada": "Registrada",
+    "pendente": "Pendente",
     "em-analise": "Em análise",
     "encaminhada": "Encaminhada",
-    "em-atendimento": "Em atendimento",
-    "resolvida": "Resolvida"
+    "em-andamento": "Em andamento",
+    "resolvida": "Resolvida",
+    "recusada": "Recusada"
 };
 
 const grade = document.getElementById("grade-ocorrencias");
@@ -102,6 +37,7 @@ const menuPrincipal = document.getElementById("menu-principal");
 let categoriaAtual = "todas";
 let statusAtual = "todas";
 
+
 // ===== CARREGAR OCORRÊNCIAS =====
 
 function carregarOcorrencias() {
@@ -109,10 +45,17 @@ function carregarOcorrencias() {
         const dados = localStorage.getItem("ocorrencias");
 
         if (!dados) {
-            localStorage.setItem(
-                "ocorrencias",
-                JSON.stringify(ocorrenciasMock)
-            );
+            try {
+                localStorage.setItem(
+                    "ocorrencias",
+                    JSON.stringify(ocorrenciasMock)
+                );
+            } catch (erro) {
+                console.warn(
+                    "Não foi possível armazenar os dados iniciais.",
+                    erro
+                );
+            }
 
             return ocorrenciasMock;
         }
@@ -120,39 +63,19 @@ function carregarOcorrencias() {
         const salvas = JSON.parse(dados);
 
         if (!Array.isArray(salvas)) {
-            throw new Error("Os dados de ocorrências não são uma lista válida.");
+            throw new Error(
+                "Os dados de ocorrências não são uma lista válida."
+            );
         }
 
-        const atualizadas = salvas.map(function (ocorrencia) {
-            const demonstrativa = ocorrenciasMock.find(function (mock) {
-                return (
-                    String(mock.id) === String(ocorrencia.id) &&
-                    mock.titulo === ocorrencia.titulo &&
-                    mock.autor === ocorrencia.autor
-                );
-            });
+        return salvas;
 
-            if (demonstrativa) {
-                return {
-                    ...ocorrencia,
-                    fotos: demonstrativa.fotos
-                };
-            }
-
-            return ocorrencia;
-        });
-
-        localStorage.setItem(
-            "ocorrencias",
-            JSON.stringify(atualizadas)
-        );
-
-        return atualizadas;
     } catch (erro) {
         console.error("Erro ao carregar ocorrências:", erro);
         return [];
     }
 }
+
 
 // ===== AVATAR DO USUÁRIO =====
 
@@ -165,10 +88,31 @@ function mostrarAvatar() {
 
     if (!usuarioLogado) {
         avatarUsuario.textContent = "?";
+
+        avatarUsuario.href = "login.html";
+
+        avatarUsuario.title = "Fazer login";
+
+        avatarUsuario.setAttribute(
+            "aria-label",
+            "Fazer login"
+        );
+
         return;
     }
 
-    const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+    avatarUsuario.href = "perfil.html";
+
+    avatarUsuario.title = "Meu perfil";
+
+    avatarUsuario.setAttribute(
+        "aria-label",
+        "Acessar meu perfil"
+    );
+
+    const usuarios = JSON.parse(
+        localStorage.getItem("usuarios") || "[]"
+    );
 
     const usuario = usuarios.find(function (item) {
         return item.email === usuarioLogado;
@@ -178,21 +122,47 @@ function mostrarAvatar() {
         const partesNome = usuario.nome.trim().split(/\s+/);
 
         const iniciais = partesNome.length > 1
-            ? partesNome[0][0] + partesNome[partesNome.length - 1][0]
+            ? partesNome[0][0] +
+                partesNome[partesNome.length - 1][0]
             : partesNome[0].substring(0, 2);
 
         avatarUsuario.textContent = iniciais.toUpperCase();
+
     } else {
-        avatarUsuario.textContent = usuarioLogado.substring(0, 2).toUpperCase();
+        avatarUsuario.textContent =
+            usuarioLogado.substring(0, 2).toUpperCase();
     }
 }
+
 
 // ===== FORMATAR DATA =====
 
 function formatarData(dataISO) {
+    if (!dataISO) {
+        return "Data não informada";
+    }
+
     const partes = dataISO.split("-");
+
+    if (partes.length !== 3) {
+        return dataISO;
+    }
+
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 }
+
+
+// ===== NORMALIZAR PESQUISA =====
+
+function normalizarBusca(valor) {
+    return String(valor || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/-/g, " ")
+        .trim();
+}
+
 
 // ===== CRIAR CARD =====
 
@@ -202,64 +172,111 @@ function criarCard(ocorrencia) {
     card.className = "card-ocorrencia";
     card.style.cursor = "pointer";
 
-    card.addEventListener("click", function () {
-        localStorage.setItem(
-            "ocorrenciaSelecionada",
-            ocorrencia.id
-        );
+    card.tabIndex = 0;
 
-        window.location.href = "detalhes-ocorrencia.html";
+    card.setAttribute("role", "link");
+
+    card.setAttribute(
+        "aria-label",
+        "Ver detalhes de " + ocorrencia.titulo
+    );
+
+    function abrirDetalhes() {
+        window.location.href =
+            "detalhes-ocorrencia.html?id=" +
+            encodeURIComponent(ocorrencia.id);
+    }
+
+    card.addEventListener("click", abrirDetalhes);
+
+    card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            abrirDetalhes();
+        }
     });
 
     const primeiraFoto =
-        Array.isArray(ocorrencia.fotos) && ocorrencia.fotos.length > 0
+        Array.isArray(ocorrencia.fotos) &&
+        ocorrencia.fotos.length > 0
             ? ocorrencia.fotos[0]
             : "";
 
     card.innerHTML = `
-        <div
-            class="card-imagem"
-            style="background-image: url('${primeiraFoto}')"
-        ></div>
+        <div class="card-imagem"></div>
 
         <div class="card-corpo">
-            <div class="card-categoria cat-${ocorrencia.categoria}">
+
+            <div class="card-categoria">
                 <span class="pontinho-categoria"></span>
-                ${nomesCategorias[ocorrencia.categoria] || "Outros"}
+                <span class="card-nome-categoria"></span>
             </div>
 
-            <div class="card-titulo">
-                ${ocorrencia.titulo}
-            </div>
+            <div class="card-titulo"></div>
 
-            <div class="card-info">
-                📍 ${ocorrencia.local}
-            </div>
+            <div class="card-info card-local"></div>
 
-            <div class="card-info">
-                📅 ${formatarData(ocorrencia.data)}
-            </div>
+            <div class="card-info card-data"></div>
 
-            <span class="card-status status-${ocorrencia.status}">
-                ${nomesStatus[ocorrencia.status] || "Registrada"}
-            </span>
+            <span class="card-status"></span>
+
         </div>
 
         <div class="card-previa">
+
             <strong>Descrição</strong>
 
-            <p>
-                ${ocorrencia.descricao}
-            </p>
+            <p></p>
 
             <span>
                 Clique para ver os detalhes
             </span>
+
         </div>
     `;
 
+    if (primeiraFoto) {
+        card.querySelector(".card-imagem").style.backgroundImage =
+            `url(${JSON.stringify(primeiraFoto)})`;
+    }
+
+    const categoria = card.querySelector(".card-categoria");
+
+    if (Object.hasOwn(nomesCategorias, ocorrencia.categoria)) {
+        categoria.classList.add(
+            "cat-" + ocorrencia.categoria
+        );
+    }
+
+    card.querySelector(".card-nome-categoria").textContent =
+        nomesCategorias[ocorrencia.categoria] || "Outros";
+
+    card.querySelector(".card-titulo").textContent =
+        ocorrencia.titulo || "Sem título";
+
+    card.querySelector(".card-local").textContent =
+        (ocorrencia.local || "Não informado");
+
+    card.querySelector(".card-data").textContent =
+        formatarData(ocorrencia.data);
+
+    const status = card.querySelector(".card-status");
+
+    if (Object.hasOwn(nomesStatus, ocorrencia.status)) {
+        status.classList.add(
+            "status-" + ocorrencia.status
+        );
+    }
+
+    status.textContent =
+        nomesStatus[ocorrencia.status] || "Pendente";
+
+    card.querySelector(".card-previa p").textContent =
+        ocorrencia.descricao || "Sem descrição";
+
     return card;
 }
+
 
 // ===== ATUALIZAR FILTROS ATIVOS =====
 
@@ -268,81 +285,75 @@ function atualizarFiltrosAtivos() {
 
     let possuiFiltro = false;
 
+    function adicionarFiltro(texto, tipo, rotulo) {
+        const filtro = document.createElement("span");
+
+        filtro.className = "filtro-ativo";
+
+        filtro.textContent = texto;
+
+        const botao = document.createElement("button");
+
+        botao.type = "button";
+
+        botao.dataset.tipo = tipo;
+
+        botao.setAttribute("aria-label", rotulo);
+
+        botao.textContent = "×";
+
+        filtro.appendChild(botao);
+
+        listaFiltrosAtivos.appendChild(filtro);
+    }
+
     if (categoriaAtual !== "todas") {
         possuiFiltro = true;
 
-        const categoria = document.createElement("span");
-        categoria.className = "filtro-ativo";
-
-        categoria.innerHTML = `
-            ${nomesCategorias[categoriaAtual] || "Categoria"}
-
-            <button
-                type="button"
-                data-tipo="categoria"
-                aria-label="Remover filtro de categoria"
-            >
-                ×
-            </button>
-        `;
-
-        listaFiltrosAtivos.appendChild(categoria);
+        adicionarFiltro(
+            nomesCategorias[categoriaAtual] || "Categoria",
+            "categoria",
+            "Remover filtro de categoria"
+        );
     }
 
     if (statusAtual !== "todas") {
         possuiFiltro = true;
 
-        const status = document.createElement("span");
-        status.className = "filtro-ativo";
-
-        status.innerHTML = `
-            ${nomesStatus[statusAtual] || "Status"}
-
-            <button
-                type="button"
-                data-tipo="status"
-                aria-label="Remover filtro de status"
-            >
-                ×
-            </button>
-        `;
-
-        listaFiltrosAtivos.appendChild(status);
+        adicionarFiltro(
+            nomesStatus[statusAtual] || "Status",
+            "status",
+            "Remover filtro de status"
+        );
     }
 
     if (campoBusca.value.trim() !== "") {
         possuiFiltro = true;
 
-        const busca = document.createElement("span");
-        busca.className = "filtro-ativo";
-
-        busca.innerHTML = `
-            Busca: "${campoBusca.value.trim()}"
-
-            <button
-                type="button"
-                data-tipo="busca"
-                aria-label="Remover busca"
-            >
-                ×
-            </button>
-        `;
-
-        listaFiltrosAtivos.appendChild(busca);
+        adicionarFiltro(
+            `Busca: "${campoBusca.value.trim()}"`,
+            "busca",
+            "Remover busca"
+        );
     }
 
     if (possuiFiltro) {
         filtrosAtivos.classList.remove("escondido");
+
     } else {
         filtrosAtivos.classList.add("escondido");
     }
 }
 
+
 // ===== RENDERIZAR OCORRÊNCIAS =====
 
 function renderizarOcorrencias() {
     const todas = carregarOcorrencias();
-    const termoBusca = campoBusca.value.trim().toLowerCase();
+
+    const palavras = normalizarBusca(campoBusca.value)
+        .split(/\s+/)
+        .filter(Boolean);
 
     const filtradas = todas.filter(function (ocorrencia) {
         const bateCategoria =
@@ -353,22 +364,27 @@ function renderizarOcorrencias() {
             statusAtual === "todas" ||
             ocorrencia.status === statusAtual;
 
-        const nomeCategoria =
-            (nomesCategorias[ocorrencia.categoria] || "Outros").toLowerCase();
+        const textoOcorrencia = normalizarBusca([
+            ocorrencia.titulo,
+            ocorrencia.local,
+            ocorrencia.descricao,
+            ocorrencia.protocolo,
+            nomesCategorias[ocorrencia.categoria],
+            nomesStatus[ocorrencia.status]
+        ].filter(Boolean).join(" "));
 
-        const bateBusca =
-            (ocorrencia.titulo || "").toLowerCase().includes(termoBusca) ||
-            (ocorrencia.local || "").toLowerCase().includes(termoBusca) ||
-            (ocorrencia.descricao || "").toLowerCase().includes(termoBusca) ||
-            nomeCategoria.includes(termoBusca);
+        const bateBusca = palavras.every(function (palavra) {
+            return textoOcorrencia.includes(palavra);
+        });
 
-        return bateCategoria && bateStatus && bateBusca;
+        return ocorrencia.status !== "recusada" && bateCategoria && bateStatus && bateBusca;
     });
 
     grade.innerHTML = "";
 
     if (filtradas.length === 0) {
         mensagemVazia.classList.remove("escondido");
+
     } else {
         mensagemVazia.classList.add("escondido");
 
@@ -380,6 +396,7 @@ function renderizarOcorrencias() {
     atualizarFiltrosAtivos();
 }
 
+
 // ===== FILTRO POR CATEGORIA NA LATERAL =====
 
 listaCategorias.addEventListener("click", function (event) {
@@ -389,25 +406,30 @@ listaCategorias.addEventListener("click", function (event) {
         return;
     }
 
-    document.querySelectorAll(".categoria").forEach(function (categoria) {
-        categoria.classList.remove("ativa");
-    });
+    document.querySelectorAll(".categoria")
+        .forEach(function (categoria) {
+            categoria.classList.remove("ativa");
+        });
 
     item.classList.add("ativa");
+
     categoriaAtual = item.dataset.categoria;
+
     filtroCategoria.value = categoriaAtual;
 
     renderizarOcorrencias();
 });
+
 
 // ===== FILTRO POR CATEGORIA NO SELECT =====
 
 filtroCategoria.addEventListener("change", function () {
     categoriaAtual = this.value;
 
-    document.querySelectorAll(".categoria").forEach(function (categoria) {
-        categoria.classList.remove("ativa");
-    });
+    document.querySelectorAll(".categoria")
+        .forEach(function (categoria) {
+            categoria.classList.remove("ativa");
+        });
 
     const categoriaLateral = document.querySelector(
         `.categoria[data-categoria="${categoriaAtual}"]`
@@ -420,11 +442,18 @@ filtroCategoria.addEventListener("change", function () {
     renderizarOcorrencias();
 });
 
+
 // ===== ABRIR E FECHAR FILTROS =====
 
 botaoFiltros.addEventListener("click", function () {
     painelFiltros.classList.toggle("escondido");
+
+    botaoFiltros.setAttribute(
+        "aria-expanded",
+        String(!painelFiltros.classList.contains("escondido"))
+    );
 });
+
 
 // ===== FILTRO POR STATUS =====
 
@@ -435,15 +464,18 @@ painelFiltros.addEventListener("click", function (event) {
         return;
     }
 
-    document.querySelectorAll(".filtro-status").forEach(function (filtro) {
-        filtro.classList.remove("ativo");
-    });
+    document.querySelectorAll(".filtro-status")
+        .forEach(function (filtro) {
+            filtro.classList.remove("ativo");
+        });
 
     botao.classList.add("ativo");
+
     statusAtual = botao.dataset.status;
 
     renderizarOcorrencias();
 });
+
 
 // ===== REMOVER FILTROS INDIVIDUAIS =====
 
@@ -458,11 +490,13 @@ listaFiltrosAtivos.addEventListener("click", function (event) {
 
     if (tipo === "categoria") {
         categoriaAtual = "todas";
+
         filtroCategoria.value = "todas";
 
-        document.querySelectorAll(".categoria").forEach(function (categoria) {
-            categoria.classList.remove("ativa");
-        });
+        document.querySelectorAll(".categoria")
+            .forEach(function (categoria) {
+                categoria.classList.remove("ativa");
+            });
 
         const todasCategorias = document.querySelector(
             '.categoria[data-categoria="todas"]'
@@ -476,9 +510,10 @@ listaFiltrosAtivos.addEventListener("click", function (event) {
     if (tipo === "status") {
         statusAtual = "todas";
 
-        document.querySelectorAll(".filtro-status").forEach(function (filtro) {
-            filtro.classList.remove("ativo");
-        });
+        document.querySelectorAll(".filtro-status")
+            .forEach(function (filtro) {
+                filtro.classList.remove("ativo");
+            });
 
         const todosStatus = document.querySelector(
             '.filtro-status[data-status="todas"]'
@@ -496,17 +531,22 @@ listaFiltrosAtivos.addEventListener("click", function (event) {
     renderizarOcorrencias();
 });
 
+
 // ===== LIMPAR TODOS OS FILTROS =====
 
 limparFiltros.addEventListener("click", function () {
     categoriaAtual = "todas";
+
     statusAtual = "todas";
+
     campoBusca.value = "";
+
     filtroCategoria.value = "todas";
 
-    document.querySelectorAll(".categoria").forEach(function (categoria) {
-        categoria.classList.remove("ativa");
-    });
+    document.querySelectorAll(".categoria")
+        .forEach(function (categoria) {
+            categoria.classList.remove("ativa");
+        });
 
     const todasCategorias = document.querySelector(
         '.categoria[data-categoria="todas"]'
@@ -516,9 +556,10 @@ limparFiltros.addEventListener("click", function () {
         todasCategorias.classList.add("ativa");
     }
 
-    document.querySelectorAll(".filtro-status").forEach(function (filtro) {
-        filtro.classList.remove("ativo");
-    });
+    document.querySelectorAll(".filtro-status")
+        .forEach(function (filtro) {
+            filtro.classList.remove("ativo");
+        });
 
     const todosStatus = document.querySelector(
         '.filtro-status[data-status="todas"]'
@@ -531,18 +572,29 @@ limparFiltros.addEventListener("click", function () {
     renderizarOcorrencias();
 });
 
+
 // ===== BUSCA =====
 
-campoBusca.addEventListener("input", renderizarOcorrencias);
+campoBusca.addEventListener(
+    "input",
+    renderizarOcorrencias
+);
+
 
 // ===== MENU =====
 
 botaoMenu.addEventListener("click", function () {
     const menuAberto = menuPrincipal.classList.toggle("aberto");
-    botaoMenu.setAttribute("aria-expanded", menuAberto);
+
+    botaoMenu.setAttribute(
+        "aria-expanded",
+        String(menuAberto)
+    );
 });
+
 
 // ===== INICIALIZAÇÃO =====
 
 mostrarAvatar();
+
 renderizarOcorrencias();
