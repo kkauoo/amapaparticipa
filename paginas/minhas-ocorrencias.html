@@ -1,122 +1,179 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Minhas ocorrências - Amapá Participa</title>
+
     <link rel="stylesheet" href="../css/style.css">
+
+    <script src="../js/pesquisa-global.js" defer></script>
+
+    <script src="../js/dados-pesquisa.js"></script>
+    <script src="../js/integracao.js"></script>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script src="../js/tema-cidadao.js"></script>
 </head>
-<body class="pagina-minhas-ocorrencias">
 
-    <header class="perfil-topo">
-        <a href="../index.html" class="perfil-logo">
-            <img src="../img/logo-provisoria.png" alt="Logo Amapá Participa">
-            <span>Amapá Participa</span>
-        </a>
+<body class="ap-with-footer pagina-minhas-ocorrencias">
 
-        <nav class="perfil-menu">
-            <a href="../index.html">Início</a>
-            <a href="ocorrencias.html">Ocorrências</a>
-            <a href="minhas-ocorrencias.html" class="ativo">Minhas ocorrências</a>
-            <a href="perfil.html">Perfil</a>
-            <a href="orgaos.html">Órgãos</a>
-            <a href="sobre.html">Sobre</a>
-            <a href="suporte.html">Equipe de Suporte</a>
-        </nav>
-
-        <div class="perfil-acoes-topo">
-            <button
-                type="button"
-                class="perfil-pesquisa"
-                aria-label="Pesquisar"
-            >
-                <img src="../img/lupa-azul.png" alt="">
-            </button>
-
-            <a
-                href="perfil.html"
-                class="perfil-avatar-topo"
-                id="avatar-usuario-topo"
-                aria-label="Meu perfil"
-            >--</a>
-        </div>
-
-        <script src="../js/tema.js" defer></script>
-        
-    </header>
+    <header class="ap-header">
+<a class="ap-brand" href="../index.html"><img alt="Logo Amapá Participa" src="../img/logo-oficial.png"/></a>
+<nav aria-label="Navegação principal" class="ap-nav">
+<a class="" href="../index.html">Início</a><a class="" href="ocorrencias.html">Ocorrências</a><a class="ativo" href="minhas-ocorrencias.html">Minhas ocorrências</a><a class="" href="perfil.html">Perfil</a><a class="" href="orgaos.html">Órgãos</a><a class="" href="sobre.html">Sobre</a><a class="" href="suporte.html">Equipe de Suporte</a></nav>
+<div class="ap-actions">
+<button aria-label="Pesquisar" class="ap-search" data-pesquisa-global="" type="button">
+<img alt="" src="../img/lupa-azul.png"/>
+</button>
+<a aria-label="Meu perfil" class="ap-avatar" href="perfil.html" id="avatar-usuario-topo">
+                --
+            </a>
+</div>
+</header>
 
     <div class="perfil-layout">
 
         <aside class="perfil-sidebar">
+
             <div class="perfil-sidebar-usuario">
-                <div class="perfil-avatar" id="avatar-usuario-sidebar">--</div>
+
+                <div
+                    class="perfil-avatar"
+                    id="avatar-usuario-sidebar"
+                >
+                    --
+                </div>
 
                 <div>
+
                     <strong>Minha conta</strong>
+
                     <p>Amapá Participa</p>
+
                 </div>
+
             </div>
 
             <nav class="perfil-sidebar-menu">
+
                 <a href="perfil.html">
-                    <span>👤</span>
+
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></span>
+
                     Meu perfil
+
                 </a>
 
-                <a href="minhas-ocorrencias.html" class="ativo">
-                    <span>📋</span>
+                <a
+                    href="minhas-ocorrencias.html"
+                    class="ativo"
+                >
+
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h6"/></svg></span>
+
                     Minhas ocorrências
+
                 </a>
 
                 <a href="configuracoes.html">
-                    <span>⚙️</span>
+
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="8"/></svg></span>
+
                     Configurações
+
                 </a>
 
                 <a href="#" id="botao-sair">
+
                     <span>↪</span>
+
                     Sair da conta
+
                 </a>
+
             </nav>
+
         </aside>
 
         <main class="minhas-conteudo">
 
             <div class="minhas-cabecalho">
+
                 <div>
+
                     <h1>Minhas ocorrências</h1>
-                    <p>Acompanhe os problemas que você registrou.</p>
+
+                    <p>
+                        Acompanhe os problemas que você registrou.
+                    </p>
+
                 </div>
 
-                <a href="registrar-ocorrencia.html" class="botao-registrar">
+                <a
+                    href="registrar-ocorrencia.html"
+                    class="botao-registrar"
+                >
                     + Registrar ocorrência
                 </a>
+
             </div>
 
             <section class="minhas-resumo">
+
                 <div class="minhas-resumo-card">
+
                     <span>Total de ocorrências</span>
-                    <strong id="total-ocorrencias">0</strong>
+
+                    <strong id="total-ocorrencias">
+                        0
+                    </strong>
+
                 </div>
 
                 <div class="minhas-resumo-card">
+
                     <span>Em andamento</span>
-                    <strong id="total-andamento">0</strong>
+
+                    <strong id="total-andamento">
+                        0
+                    </strong>
+
                 </div>
 
                 <div class="minhas-resumo-card">
+
                     <span>Resolvidas</span>
-                    <strong id="total-resolvidas">0</strong>
+
+                    <strong id="total-resolvidas">
+                        0
+                    </strong>
+
                 </div>
+
             </section>
 
             <section class="minhas-listagem">
+
                 <div class="minhas-listagem-cabecalho">
+
                     <h2>Ocorrências registradas</h2>
-                    <p>Consulte os detalhes e acompanhe o andamento dos seus registros.</p>
+
+                    <p>
+                        Consulte os detalhes e acompanhe o andamento
+                        dos seus registros.
+                    </p>
+
                 </div>
 
-                <div class="minhas-filtros" aria-label="Filtrar ocorrências">
+                <div
+                    class="minhas-filtros"
+                    aria-label="Filtrar ocorrências"
+                >
+
                     <button
                         type="button"
                         class="filtro-minhas ativo"
@@ -140,6 +197,7 @@
                     >
                         Resolvidas
                     </button>
+
                 </div>
 
                 <section
@@ -155,6 +213,7 @@
                 >
                     Você ainda não registrou ocorrências nesta conta.
                 </p>
+
             </section>
 
         </main>
@@ -165,5 +224,7 @@
 
     <script src="../js/vlibras.js" defer></script>
 
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="../img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="../index.html">Início</a><a href="ocorrencias.html">Ocorrências</a><a href="registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="orgaos.html">Órgãos públicos</a><a href="sobre.html">Sobre a plataforma</a><a href="suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
 </body>
+
 </html>
