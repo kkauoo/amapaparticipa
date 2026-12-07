@@ -11,20 +11,23 @@ const avatarSidebar = document.getElementById("avatar-usuario-sidebar");
 const usuarioLogado = sessionStorage.getItem("usuarioLogado");
 
 const nomesCategorias = {
-    "infraestrutura": "Infraestrutura",
-    "meio-ambiente": "Meio ambiente",
+    "infraestrutura": "Infraestrutura viária",
+    "saneamento": "Saneamento e drenagem",
+    "meio-ambiente": "Meio ambiente (legado)",
     "iluminacao-publica": "Iluminação pública",
-    "transporte": "Transporte",
+    "transporte": "Infraestrutura de transporte",
     "limpeza-urbana": "Limpeza urbana",
-    "outros": "Outros"
+    "espacos-publicos": "Conservação de espaços públicos",
+    "outros": "Outros (legado)"
 };
 
 const nomesStatus = {
-    "registrada": "Registrada",
+    "pendente": "Pendente",
     "em-analise": "Em análise",
     "encaminhada": "Encaminhada",
-    "em-atendimento": "Em atendimento",
-    "resolvida": "Resolvida"
+    "em-andamento": "Em andamento",
+    "resolvida": "Resolvida",
+    "recusada": "Recusada"
 };
 
 let filtroAtual = "todas";
@@ -114,7 +117,7 @@ function atualizarResumo(ocorrencias) {
     totalOcorrencias.textContent = ocorrencias.length;
 
     totalAndamento.textContent = ocorrencias.filter(ocorrencia =>
-        ["registrada", "em-analise", "encaminhada", "em-atendimento"]
+        ["pendente", "em-analise", "encaminhada", "em-andamento"]
             .includes(ocorrencia.status)
     ).length;
 
@@ -158,8 +161,8 @@ function criarCard(ocorrencia) {
     data.textContent = `Data: ${formatarData(ocorrencia.data)}`;
 
     const status = document.createElement("span");
-    status.className = `status-${ocorrencia.status || "registrada"}`;
-    status.textContent = nomesStatus[ocorrencia.status] || "Registrada";
+    status.className = `status-${ocorrencia.status || "pendente"}`;
+    status.textContent = nomesStatus[ocorrencia.status] || "Pendente";
 
     const protocolo = document.createElement("p");
     protocolo.textContent = `Protocolo: ${ocorrencia.protocolo || "Não informado"}`;
@@ -201,7 +204,7 @@ function renderizarMinhasOcorrencias() {
         }
 
         if (filtroAtual === "andamento") {
-            return ocorrencia.status !== "resolvida";
+            return !["resolvida", "recusada"].includes(ocorrencia.status);
         }
 
         return true;
