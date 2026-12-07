@@ -1,64 +1,36 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Registrar ocorrência - Amapá Participa</title>
+
     <link rel="stylesheet" href="../css/style.css">
-    <script src="../js/tema.js" defer></script>
+    <script src="../js/pesquisa-global.js" defer></script>
+    <script src="../js/dados-pesquisa.js"></script>
+    <script src="../js/integracao.js"></script>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script src="../js/tema-cidadao.js"></script>
 </head>
-<body class="pagina-registrar">
 
-    <header class="topo">
+<body class="ap-with-footer pagina-registrar">
 
-        <div class="topo-logo">
-            <a href="../index.html" class="topo-logo-link">
-                <img src="../img/logo-provisoria.png" alt="Logo Amapá Participa">
-                <span>Amapá Participa</span>
-            </a>
-        </div>
-
-        <button
-            type="button"
-            class="botao-menu"
-            id="botao-menu"
-            aria-label="Abrir menu"
-            aria-expanded="false"
-        >
-            <span>☰</span>
+    <header class="ap-header">
+<a class="ap-brand" href="../index.html"><img alt="Logo Amapá Participa" src="../img/logo-oficial.png"/></a>
+<button aria-expanded="false" aria-label="Abrir menu" class="botao-menu" hidden="" id="botao-menu" type="button">
+<span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span>
             Menu
         </button>
-
-        <nav class="topo-menu" id="menu-principal">
-            <a href="ocorrencias.html">Ocorrências</a>
-            <a href="minhas-ocorrencias.html">Minhas ocorrências</a>
-            <a href="perfil.html">Perfil</a>
-            <a href="orgaos.html">Órgãos</a>
-            <a href="sobre.html">Sobre</a>
-            <a href="suporte.html">Suporte</a>
-        </nav>
-
-        <div class="topo-acoes">
-
-            <button
-                type="button"
-                id="botao-busca-topo"
-                aria-label="Pesquisar"
-            >
-                <img src="../img/pesquisa.png" alt="">
-            </button>
-
-            <a
-                href="perfil.html"
-                class="avatar-usuario"
-                id="avatar-usuario"
-                aria-label="Meu perfil"
-            >?</a>
-
-        </div>
-
-    </header>
+<nav aria-label="Navegação principal" class="ap-nav" id="menu-principal">
+<a class="" href="../index.html">Início</a><a class="" href="ocorrencias.html">Ocorrências</a><a class="" href="minhas-ocorrencias.html">Minhas ocorrências</a><a class="" href="perfil.html">Perfil</a><a class="" href="orgaos.html">Órgãos</a><a class="" href="sobre.html">Sobre</a><a class="" href="suporte.html">Equipe de Suporte</a></nav>
+<div class="ap-actions">
+<button aria-label="Pesquisar" class="ap-search" data-pesquisa-global="" id="botao-busca-topo" type="button">
+<img alt="" src="../img/lupa-azul.png"/>
+</button>
+<a aria-label="Meu perfil" class="ap-avatar" href="perfil.html" id="avatar-usuario">?</a>
+</div>
+</header>
 
     <main class="registro-conteudo">
 
@@ -111,12 +83,12 @@
 
                 <select id="categoria" name="categoria" required>
                     <option value="">Selecione uma categoria</option>
-                    <option value="infraestrutura">Infraestrutura</option>
-                    <option value="meio-ambiente">Meio ambiente</option>
+                    <option value="infraestrutura">Infraestrutura viária</option>
+                    <option value="saneamento">Saneamento e drenagem</option>
                     <option value="iluminacao-publica">Iluminação pública</option>
-                    <option value="transporte">Transporte</option>
+                    <option value="transporte">Infraestrutura de transporte</option>
                     <option value="limpeza-urbana">Limpeza urbana</option>
-                    <option value="outros">Outros</option>
+                    <option value="espacos-publicos">Conservação de espaços públicos</option>
                 </select>
 
             </div>
@@ -284,5 +256,6 @@
     <script src="../js/vlibras.js" defer></script>
     <script src="../js/registrar-ocorrencia.js"></script>
 
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="../img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="../index.html">Início</a><a href="ocorrencias.html">Ocorrências</a><a href="registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="orgaos.html">Órgãos públicos</a><a href="sobre.html">Sobre a plataforma</a><a href="suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
 </body>
 </html>
