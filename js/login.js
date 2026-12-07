@@ -2,7 +2,6 @@ const formulario = document.getElementById("form-login");
 const identificador = document.getElementById("identificador");
 const senha = document.getElementById("senha");
 const mostrarSenha = document.getElementById("mostrar-senha");
-const lembrarMim = document.getElementById("lembrar-mim");
 
 function encontrarUsuario(valor) {
     const usuariosSalvos = localStorage.getItem("usuarios");
@@ -29,7 +28,7 @@ function encontrarUsuario(valor) {
     return usuarios.find(function (usuario) {
         return (
             usuario.email.toLowerCase() === valorNormalizado ||
-            usuario.cpf === cpfNormalizado
+            (cpfNormalizado.length === 11 && String(usuario.cpf || "").replace(/\D/g, "") === cpfNormalizado)
         );
     });
 }
@@ -54,15 +53,10 @@ formulario.addEventListener("submit", function (event) {
 
     sessionStorage.setItem("usuarioLogado", usuario.email);
 
-    if (lembrarMim.checked) {
-        localStorage.setItem("usuarioLembrado", usuario.email);
-    } else {
-        localStorage.removeItem("usuarioLembrado");
-    }
 
     alert("Login realizado com sucesso!");
 
-    window.location.href = "../index.html";
+    window.location.href = AP.destino(usuario);
 });
 
 mostrarSenha.addEventListener("click", function () {
