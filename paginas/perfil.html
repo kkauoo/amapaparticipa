@@ -1,69 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Meu Perfil - Amapá Participa</title>
+
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/pesquisa-global.js" defer></script>
+    <script src="../js/dados-pesquisa.js"></script>
+    <script src="../js/integracao.js"></script>
+<link rel="icon" href="../img/favicon.png" type="image/png">
+<script src="../js/tema-cidadao.js"></script>
 </head>
-<body class="pagina-perfil">
 
-    <header class="perfil-topo">
-        <header class="perfil-topo">
-    <a href="../index.html" class="perfil-logo">
-        <img src="../img/logo-provisoria.png" alt="">
-        <span>Amapá Participa</span>
-    </a>
+<body class="ap-with-footer pagina-perfil">
 
-    <nav>
-        <a href="../index.html">Início</a>
-        <a href="ocorrencias.html">Ocorrências</a>
-        <a href="minhas-ocorrencias.html">Minhas ocorrências</a>
-        <a href="perfil.html" class="ativo">Perfil</a>
-        <a href="orgaos.html">Órgãos</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="suporte.html">Equipe de Suporte</a>
-    </nav>
+    <header class="ap-header">
 
-    <div class="perfil-acoes-topo">
-        <a href="perfil.html" id="avatar-topo" class="perfil-avatar">?</a>
-    </div>
+        <a class="ap-brand" href="../index.html">
+            <img src="../img/logo-oficial.png" alt="">
+        </a>
 
-    <script src="../js/tema.js" defer></script>
-    
-</header>
+        <nav class="ap-nav" aria-label="Navegação principal">
+
+            <a href="../index.html">Início</a>
+
+            <a href="ocorrencias.html">Ocorrências</a>
+
+            <a href="minhas-ocorrencias.html">Minhas ocorrências</a>
+
+            <a href="perfil.html" class="ativo">Perfil</a>
+
+            <a href="orgaos.html">Órgãos</a>
+
+            <a href="sobre.html">Sobre</a>
+
+            <a href="suporte.html">Equipe de Suporte</a>
+
+        </nav>
+
+        <div class="ap-actions">
+
+            <button
+                type="button"
+                class="ap-search"
+                id="botao-pesquisa"
+                data-pesquisa-global
+                aria-label="Pesquisar no sistema"
+            >
+                <img src="../img/lupa-azul.png" alt="">
+            </button>
+
+            <a class="ap-avatar" href="perfil.html" id="avatar-topo">
+                ?
+            </a>
+
+        </div>
+
     </header>
 
     <div class="perfil-layout">
 
         <aside class="perfil-sidebar">
+
             <div class="perfil-sidebar-usuario">
-                <div id="avatar-lateral" class="perfil-avatar-grande">?</div>
+
+                <div
+                    id="avatar-lateral"
+                    class="perfil-avatar-grande"
+                >
+                    ?
+                </div>
+
                 <h3 id="nome-lateral">Usuário</h3>
+
             </div>
 
             <nav class="perfil-menu">
-                <a href="perfil.html" class="ativo">Meu perfil</a>
-                <a href="minhas-ocorrencias.html">Minhas ocorrências</a>
-                <a href="registrar-ocorrencia.html">Registrar ocorrência</a>
-                <button type="button" id="botao-sair">Sair da conta</button>
+
+                <a href="perfil.html" class="ativo">
+                    Meu perfil
+                </a>
+
+                <a href="minhas-ocorrencias.html">
+                    Minhas ocorrências
+                </a>
+
+                <a href="registrar-ocorrencia.html">
+                    Registrar ocorrência
+                </a>
+
+                <a href="configuracoes.html" id="link-configuracoes-perfil">
+                    Configurações
+                </a>
+
+                <button type="button" id="botao-sair">
+                    Sair da conta
+                </button>
+
             </nav>
+
         </aside>
 
         <main class="perfil-conteudo">
 
             <h1>Meu perfil</h1>
+
             <p>Consulte e gerencie suas informações pessoais.</p>
 
             <section class="perfil-cartao">
 
                 <div class="perfil-cartao-cabecalho">
-                    <div id="avatar-principal" class="perfil-avatar-perfil">?</div>
+
+                    <div
+                        id="avatar-principal"
+                        class="perfil-avatar-perfil"
+                    >
+                        ?
+                    </div>
 
                     <div>
+
                         <h2 id="nome-usuario">Usuário</h2>
+
                         <p id="email-resumo">E-mail</p>
+
                     </div>
 
                     <button
@@ -73,35 +136,53 @@
                     >
                         Editar perfil
                     </button>
+
                 </div>
 
                 <div class="perfil-informacoes">
+
                     <h2>Informações pessoais</h2>
 
                     <div class="perfil-campo">
+
                         <span>Nome completo</span>
+
                         <p id="nome-detalhe">Não informado</p>
+
                     </div>
 
                     <div class="perfil-campo">
+
                         <span>E-mail</span>
+
                         <p id="email-detalhe">Não informado</p>
+
                     </div>
 
                     <div class="perfil-campo">
+
                         <span>CPF</span>
+
                         <p id="cpf-detalhe">Não informado</p>
+
                     </div>
 
                     <div class="perfil-campo">
+
                         <span>Telefone</span>
+
                         <p id="telefone-detalhe">Não informado</p>
+
                     </div>
 
                     <div class="perfil-campo">
+
                         <span>Senha</span>
+
                         <p>••••••••</p>
+
                     </div>
+
                 </div>
 
                 <p id="mensagem-perfil" role="status"></p>
@@ -109,9 +190,15 @@
             </section>
 
         </main>
+
     </div>
 
-    <div class="modal-verificacao" id="modal-verificacao" hidden>
+    <div
+        class="modal-verificacao"
+        id="modal-verificacao"
+        hidden
+    >
+
         <div
             class="modal-verificacao-conteudo"
             id="modal-verificacao-conteudo"
@@ -119,6 +206,7 @@
             aria-modal="true"
             aria-labelledby="titulo-verificacao"
         >
+
             <button
                 type="button"
                 class="modal-verificacao-fechar"
@@ -128,37 +216,65 @@
                 ×
             </button>
 
-            <h2 id="titulo-verificacao">Confirmar identidade</h2>
+            <h2 id="titulo-verificacao">
+                Confirmar identidade
+            </h2>
 
             <p>
                 Informe sua senha atual para continuar com a edição do perfil.
             </p>
 
             <form id="form-verificacao">
-                <label for="senha-verificacao">Senha atual</label>
 
-                <input
-                    type="password"
-                    id="senha-verificacao"
-                    autocomplete="current-password"
-                    required
-                >
+                <label for="senha-verificacao">
+                    Senha atual
+                </label>
+
+                <div class="perfil-senha-verificacao">
+
+                    <input
+                        type="password"
+                        id="senha-verificacao"
+                        autocomplete="current-password"
+                        maxlength="20"
+                        aria-describedby="erro-verificacao"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="alternar-senha-verificacao"
+                        aria-label="Mostrar senha"
+                        title="Mostrar senha"
+                    >
+                        <img src="../img/olhofechado.png" alt="">
+                    </button>
+
+                </div>
 
                 <p id="erro-verificacao" role="alert"></p>
 
-                <button type="submit" class="perfil-botao-editar">
+                <button
+                    type="submit"
+                    class="perfil-botao-editar"
+                >
                     Confirmar identidade
                 </button>
+
             </form>
 
             <div id="edicao-perfil" hidden>
+
                 <h2>Editar perfil</h2>
 
                 <p>Atualize seus dados pessoais abaixo.</p>
 
                 <form id="form-edicao-perfil">
 
-                    <label for="editar-nome">Nome completo</label>
+                    <label for="editar-nome">
+                        Nome completo
+                    </label>
+
                     <input
                         type="text"
                         id="editar-nome"
@@ -166,15 +282,25 @@
                         required
                     >
 
-                    <label for="editar-email">E-mail</label>
+                    <label for="editar-email">
+                        E-mail
+                    </label>
+
                     <input
-                        type="email"
+                        type="text"
                         id="editar-email"
+                        inputmode="email"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        aria-describedby="erro-edicao-perfil"
                         autocomplete="email"
                         required
                     >
 
-                    <label for="editar-cpf">CPF</label>
+                    <label for="editar-cpf">
+                        CPF
+                    </label>
+
                     <input
                         type="text"
                         id="editar-cpf"
@@ -183,7 +309,10 @@
                         required
                     >
 
-                    <label for="editar-telefone">Telefone</label>
+                    <label for="editar-telefone">
+                        Telefone
+                    </label>
+
                     <input
                         type="tel"
                         id="editar-telefone"
@@ -194,19 +323,210 @@
 
                     <p id="erro-edicao-perfil" role="alert"></p>
 
-                    <button type="submit" class="perfil-botao-editar">
+                    <button
+                        type="submit"
+                        class="perfil-botao-editar"
+                    >
                         Salvar alterações
                     </button>
 
                 </form>
+
+                <button
+                    type="button"
+                    id="botao-alterar-senha"
+                    class="perfil-botao-alterar-senha"
+                >
+                    Alterar senha
+                </button>
+                <a href="configuracoes.html" class="perfil-botao-alterar-senha perfil-link-configuracoes" id="link-configuracoes-edicao">Configurações</a>
+
             </div>
 
         </div>
+
+    </div>
+
+    <div
+        class="modal-verificacao"
+        id="modal-alterar-senha"
+        hidden
+    >
+
+        <div
+            class="modal-verificacao-conteudo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-alterar-senha"
+        >
+
+            <button
+                type="button"
+                class="modal-verificacao-fechar"
+                id="fechar-alterar-senha"
+                aria-label="Fechar"
+            >
+                ×
+            </button>
+
+            <h2 id="titulo-alterar-senha">
+                Alterar senha
+            </h2>
+
+            <p>
+                Atualize sua senha de acesso à plataforma.
+            </p>
+
+            <form id="form-alterar-senha">
+
+                <label for="senha-atual">
+                    Senha atual
+                </label>
+
+                <div class="perfil-senha-verificacao">
+
+                    <input
+                        type="password"
+                        id="senha-atual"
+                        autocomplete="current-password"
+                        maxlength="20"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="alternar-senha"
+                        data-campo="senha-atual"
+                        aria-label="Mostrar senha"
+                        title="Mostrar senha"
+                    >
+                        <img src="../img/olhofechado.png" alt="">
+                    </button>
+
+                </div>
+
+                <label for="nova-senha">
+                    Nova senha
+                </label>
+
+                <div class="perfil-senha-verificacao">
+
+                    <input
+                        type="password"
+                        id="nova-senha"
+                        autocomplete="new-password"
+                        maxlength="20"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="alternar-senha"
+                        data-campo="nova-senha"
+                        aria-label="Mostrar senha"
+                        title="Mostrar senha"
+                    >
+                        <img src="../img/olhofechado.png" alt="">
+                    </button>
+
+                </div>
+
+                <label for="confirmar-nova-senha">
+                    Confirmar nova senha
+                </label>
+
+                <div class="perfil-senha-verificacao">
+
+                    <input
+                        type="password"
+                        id="confirmar-nova-senha"
+                        autocomplete="new-password"
+                        maxlength="20"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="alternar-senha"
+                        data-campo="confirmar-nova-senha"
+                        aria-label="Mostrar senha"
+                        title="Mostrar senha"
+                    >
+                        <img src="../img/olhofechado.png" alt="">
+                    </button>
+
+                </div>
+
+                <div class="perfil-requisitos-senha">
+
+                    <p>A nova senha deve possuir:</p>
+
+                    <ul>
+
+                        <li id="nova-requisito-tamanho">
+                            Entre 8 e 20 caracteres
+                        </li>
+
+                        <li id="nova-requisito-maiuscula">
+                            Uma letra maiúscula
+                        </li>
+
+                        <li id="nova-requisito-minuscula">
+                            Uma letra minúscula
+                        </li>
+
+                        <li id="nova-requisito-numero">
+                            Um número
+                        </li>
+
+                        <li id="nova-requisito-especial">
+                            Um caractere especial
+                        </li>
+
+                        <li id="nova-requisito-espaco">
+                            Nenhum espaço ou emoji
+                        </li>
+
+                        <li id="nova-requisito-confirmacao">
+                            Senhas coincidentes
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <p id="erro-alterar-senha" role="alert"></p>
+
+                <div class="perfil-acoes-senha">
+
+                    <button
+                        type="button"
+                        id="cancelar-alterar-senha"
+                        class="perfil-botao-cancelar"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="perfil-botao-editar"
+                    >
+                        Salvar nova senha
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
 
     <script src="../js/vlibras.js" defer></script>
 
     <script src="../js/perfil.js"></script>
 
+<footer class="ap-footer"><div class="ap-footer-inner"><div class="ap-footer-brand"><img src="../img/logo-oficial.png" alt="Amapá Participa"><p>Tecnologia para fortalecer a participação cidadã e a gestão das demandas urbanas.</p></div><div><h2>Navegação</h2><a href="../index.html">Início</a><a href="ocorrencias.html">Ocorrências</a><a href="registrar-ocorrencia.html">Registrar ocorrência</a></div><div><h2>Informações</h2><a href="orgaos.html">Órgãos públicos</a><a href="sobre.html">Sobre a plataforma</a><a href="suporte.html">Equipe de suporte</a></div></div><div class="ap-footer-bottom"><span>© 2026 Amapá Participa</span><span>Macapá, Amapá · Brasil</span></div></footer>
 </body>
+
 </html>
