@@ -1,24 +1,31 @@
 const detalhes = document.getElementById("detalhes");
 
-const idOcorrencia = localStorage.getItem("ocorrenciaSelecionada");
+const idOcorrencia =
+    new URLSearchParams(location.search).get("id") ||
+    localStorage.getItem("ocorrenciaSelecionada");
 
-const ocorrenciasSalvas = localStorage.getItem("ocorrencias");
+const ocorrenciasSalvas =
+    localStorage.getItem("ocorrencias") ||
+    JSON.stringify(window.DadosPesquisa.ocorrencias);
 
 const nomesCategorias = {
-    "infraestrutura": "Infraestrutura",
-    "meio-ambiente": "Meio ambiente",
-    "iluminacao-publica": "Ilumação pública",
-    "transporte": "Transporte",
+    "infraestrutura": "Infraestrutura viária",
+    "saneamento": "Saneamento e drenagem",
+    "meio-ambiente": "Meio ambiente (legado)",
+    "iluminacao-publica": "Iluminação pública",
+    "transporte": "Infraestrutura de transporte",
     "limpeza-urbana": "Limpeza urbana",
-    "outros": "Outros"
+    "espacos-publicos": "Conservação de espaços públicos",
+    "outros": "Outros (legado)"
 };
 
 const nomesStatus = {
-    "registrada": "Registrada",
+    "pendente": "Pendente",
     "em-analise": "Em análise",
     "encaminhada": "Encaminhada",
-    "em-atendimento": "Em atendimento",
-    "resolvida": "Resolvida"
+    "em-andamento": "Em andamento",
+    "resolvida": "Resolvida",
+    "recusada": "Recusada"
 };
 
 if (!idOcorrencia || !ocorrenciasSalvas) {
@@ -26,6 +33,7 @@ if (!idOcorrencia || !ocorrenciasSalvas) {
     detalhes.innerHTML = `
         <div class="mensagem-erro">
             <h1>Ocorrência não encontrada</h1>
+
             <p>
                 Não foi possível encontrar os dados desta ocorrência.
             </p>
@@ -38,7 +46,9 @@ if (!idOcorrencia || !ocorrenciasSalvas) {
 
     try {
 
-        ocorrencias = JSON.parse(ocorrenciasSalvas);
+        const dados = JSON.parse(ocorrenciasSalvas);
+
+        ocorrencias = Array.isArray(dados) ? dados : [];
 
     } catch {
 
@@ -51,11 +61,12 @@ if (!idOcorrencia || !ocorrenciasSalvas) {
 
     });
 
-    if (!ocorrencia) {
+    if (!ocorrencia || (ocorrencia.status === "recusada" && !AP.ehAutor(ocorrencia) && !AP.administrativo())) {
 
         detalhes.innerHTML = `
             <div class="mensagem-erro">
                 <h1>Ocorrência não encontrada</h1>
+
                 <p>
                     Não foi possível encontrar os dados desta ocorrência.
                 </p>
@@ -70,45 +81,70 @@ if (!idOcorrencia || !ocorrenciasSalvas) {
                 ? ocorrencia.fotos[0]
                 : "";
 
-        detalhes.innerHTML = `
-            <article class="detalhes-card">
+        const artigo = document.createElement("article");
 
-                <img
-                    src="${primeiraFoto}"
-                    class="detalhes-imagem"
-                    alt="${ocorrencia.titulo}"
-                >
+        artigo.className = "detalhes-card";
 
-                <h1>
-                    ${ocorrencia.titulo}
-                </h1>
+        if (primeiraFoto) {
 
-                <p>
-                    <strong>Categoria:</strong>
-                    ${nomesCategorias[ocorrencia.categoria]}
-                </p>
+            const imagem = document.createElement("img");
 
-                <p>
-                    <strong>Localização:</strong>
-                    ${ocorrencia.local || "Não informada"}
-                </p>
+            imagem.src = primeiraFoto;
 
-                <p>
-                    <strong>Descrição:</strong>
-                    ${ocorrencia.descricao || "Não informada"}
-                </p>
+            imagem.className = "detalhes-imagem";
 
-                <p>
-                    <strong>Status:</strong>
-                    ${nomesStatus[ocorrencia.status]}
-                </p>
+            imagem.alt = ocorrencia.titulo;
 
-                <p>
-                    <strong>Autor:</strong>
-                    ${ocorrencia.autor || "Não informado"}
-                </p>
+            artigo.appendChild(imagem);
+        }
 
-            </article>
-        `;
+        const titulo = document.createElement("h1");
+
+        titulo.textContent = ocorrencia.titulo;
+
+        artigo.appendChild(titulo);
+
+        function adicionarInformacao(rotulo, valor) {
+
+            const paragrafo = document.createElement("p");
+
+            const destaque = document.createElement("strong");
+
+            destaque.textContent = rotulo + ": ";
+
+            paragrafo.appendChild(destaque);
+
+            paragrafo.appendChild(
+                document.createTextNode(valor)
+            );
+
+            artigo.appendChild(paragrafo);
+        }
+
+        adicionarInformacao(
+            "Categoria",
+            nomesCategorias[ocorrencia.categoria] || "Outros"
+        );
+
+        adicionarInformacao(
+            "Localização",
+            ocorrencia.local || "Não informada"
+        );
+
+        adicionarInformacao(
+            "Descrição",
+            ocorrencia.descricao || "Não informada"
+        );
+
+        adicionarInformacao(
+            "Status",
+            nomesStatus[ocorrencia.status] || "Pendente"
+        );
+
+        adicionarInformacao("Protocolo", ocorrencia.protocolo || "Não informado");
+        if (ocorrencia.orgao) adicionarInformacao("Órgão responsável", ocorrencia.orgao);
+        if (ocorrencia.status === "recusada" && (AP.ehAutor(ocorrencia) || AP.administrativo())) adicionarInformacao("Justificativa", ocorrencia.justificativa || "Não informada");
+
+        detalhes.replaceChildren(artigo);
     }
 }
