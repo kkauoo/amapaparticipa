@@ -1,104 +1,89 @@
-
-const orgaos = [
-    {
-        id: 1,
-        nome: "Secretaria de Obras e Infraestrutura",
-        categoria: "Infraestrutura",
-        localizacao: "Macapá - AP",
-        descricao: "Responsável por atividades relacionadas à infraestrutura urbana, conservação de vias e manutenção de espaços públicos.",
-        email: "obras@exemplo.com",
-        telefone: "(96) 3333-1001",
-        whatsapp: "96991231001"
-    },
-    {
-        id: 2,
-        nome: "Secretaria de Meio Ambiente",
-        categoria: "Meio ambiente",
-        localizacao: "Macapá - AP",
-        descricao: "Atua em ações relacionadas à preservação ambiental, fiscalização e cuidado com os espaços naturais.",
-        email: "meioambiente@exemplo.com",
-        telefone: "(96) 3333-1002",
-        whatsapp: "96991231002"
-    },
-    {
-        id: 3,
-        nome: "Departamento de Transporte Público",
-        categoria: "Transporte",
-        localizacao: "Macapá - AP",
-        descricao: "Responsável por atividades relacionadas ao transporte público e à mobilidade urbana.",
-        email: "transporte@exemplo.com",
-        telefone: "(96) 3333-1003",
-        whatsapp: "96991231003"
-    },
-    {
-        id: 4,
-        nome: "Secretaria de Serviços Públicos",
-        categoria: "Serviços públicos",
-        localizacao: "Santana - AP",
-        descricao: "Atua na organização e manutenção de serviços públicos, incluindo limpeza e conservação de áreas urbanas.",
-        email: "servicos@exemplo.com",
-        telefone: "(96) 3333-1004",
-        whatsapp: "96991231004"
-    },
-    {
-        id: 5,
-        nome: "Departamento de Saneamento",
-        categoria: "Saneamento",
-        localizacao: "Macapá - AP",
-        descricao: "Responsável por atividades relacionadas ao saneamento e à melhoria das condições sanitárias.",
-        email: "saneamento@exemplo.com",
-        telefone: "(96) 3333-1005",
-        whatsapp: "96991231005"
-    },
-    {
-        id: 6,
-        nome: "Secretaria de Infraestrutura Urbana",
-        categoria: "Infraestrutura",
-        localizacao: "Santana - AP",
-        descricao: "Atua em ações de planejamento, conservação e melhoria da infraestrutura dos espaços urbanos.",
-        email: "infraestrutura@exemplo.com",
-        telefone: "(96) 3333-1006",
-        whatsapp: "96991231006"
-    }
-];
+const orgaos = window.DadosPesquisa.orgaos;
 
 const listaOrgaos = document.getElementById("lista-orgaos");
+
 const campoPesquisa = document.getElementById("pesquisa-orgao");
-const filtrosCategoria = document.querySelectorAll('input[name="categoria"]');
-const quantidadeOrgaos = document.getElementById("quantidade-orgaos");
-const mensagemSemResultados = document.getElementById("mensagem-sem-resultados");
+
+const filtrosCategoria = document.querySelectorAll(
+    'input[name="categoria"]'
+);
+
+const quantidadeOrgaos = document.getElementById(
+    "quantidade-orgaos"
+);
+
+const mensagemSemResultados = document.getElementById(
+    "mensagem-sem-resultados"
+);
 
 const modal = document.getElementById("modal-orgao");
-const modalDetalhes = document.getElementById("modal-orgao-detalhes");
+
+const modalDetalhes = document.getElementById(
+    "modal-orgao-detalhes"
+);
+
 const fecharModal = document.getElementById("fechar-modal");
 
+function filtrarPesquisa(valor) {
+    return valor
+        .replace(/[^\p{L}\p{M}0-9 -]/gu, "")
+        .trimStart()
+        .slice(0, 50);
+}
+
 function criarCard(orgao) {
+
     return `
         <article class="card-orgao">
+
             <div class="card-orgao-topo">
+
                 <div class="card-orgao-identificacao">
+
                     <h3>${orgao.nome}</h3>
-                    <span class="orgao-categoria">${orgao.categoria}</span>
+
+                    <span class="orgao-categoria">
+                        ${orgao.categoria}
+                    </span>
+
                 </div>
+
             </div>
 
             <div class="card-orgao-informacoes">
-                <p><strong>Localização:</strong> ${orgao.localizacao}</p>
-                <p class="orgao-descricao-resumida">${orgao.descricao}</p>
+
+                <p>
+                    <strong>Localização:</strong>
+                    ${orgao.localizacao}
+                </p>
+
+                <p class="orgao-descricao-resumida">
+                    ${orgao.descricao}
+                </p>
+
             </div>
 
             <div class="card-orgao-contatos">
-                <a href="tel:${orgao.telefone.replace(/\D/g, '')}">
-                    <span>☎</span> ${orgao.telefone}
+
+                <a href="#" aria-disabled="true" onclick="return false">
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z"/></svg></span>
+                    ${orgao.telefone}
                 </a>
 
-                <a href="mailto:${orgao.email}">
-                    <span>✉</span> ${orgao.email}
+                <a href="#" aria-disabled="true" onclick="return false">
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+                    ${orgao.email}
                 </a>
 
-                <a href="https://wa.me/55${orgao.whatsapp}" target="_blank" rel="noopener noreferrer">
-                    <span>◉</span> WhatsApp
+                <a
+                    href="#" aria-disabled="true" onclick="return false"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <span><svg class="ap-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-1l-5 2 1-5a9 9 0 1 1 17-5Z"/><path d="M8 11h8"/></svg></span>
+                    WhatsApp
                 </a>
+
             </div>
 
             <button
@@ -108,22 +93,32 @@ function criarCard(orgao) {
             >
                 Ver informações
             </button>
+
         </article>
     `;
 }
 
 function carregarOrgaos() {
-    const nomePesquisado = campoPesquisa.value.trim().toLowerCase();
+
+    const nomePesquisado =
+        campoPesquisa.value.trim().toLowerCase();
 
     const categoriasSelecionadas = Array.from(filtrosCategoria)
         .filter(filtro => filtro.checked)
         .map(filtro => filtro.value);
 
     const resultados = orgaos.filter(orgao => {
-        const correspondeNome = orgao.nome.toLowerCase().includes(nomePesquisado);
-        const correspondeCategoria = categoriasSelecionadas.includes(orgao.categoria);
 
-        if (nomePesquisado && categoriasSelecionadas.length > 0) {
+        const correspondeNome =
+            orgao.nome.toLowerCase().includes(nomePesquisado);
+
+        const correspondeCategoria =
+            categoriasSelecionadas.includes(orgao.categoria);
+
+        if (
+            nomePesquisado &&
+            categoriasSelecionadas.length > 0
+        ) {
             return correspondeNome || correspondeCategoria;
         }
 
@@ -138,112 +133,262 @@ function carregarOrgaos() {
         return true;
     });
 
-    listaOrgaos.innerHTML = resultados.map(criarCard).join("");
+    listaOrgaos.innerHTML =
+        resultados.map(criarCard).join("");
 
     quantidadeOrgaos.textContent =
-        `${resultados.length} ${resultados.length === 1 ? "órgão encontrado" : "órgãos encontrados"}`;
+        `${resultados.length} ${
+            resultados.length === 1
+                ? "órgão encontrado"
+                : "órgãos encontrados"
+        }`;
 
-    mensagemSemResultados.hidden = resultados.length > 0;
+    mensagemSemResultados.hidden =
+        resultados.length > 0;
 }
 
 function abrirModal(id) {
-    const orgao = orgaos.find(item => item.id === Number(id));
 
-    if (!orgao) return;
+    const orgao = orgaos.find(
+        item => item.id === Number(id)
+    );
+
+    if (!orgao) {
+        return;
+    }
 
     modalDetalhes.innerHTML = `
         <div class="modal-orgao-cabecalho">
+
             <div>
-                <span class="orgao-categoria">${orgao.categoria}</span>
-                <h2 id="modal-orgao-nome">${orgao.nome}</h2>
+
+                <span class="orgao-categoria">
+                    ${orgao.categoria}
+                </span>
+
+                <h2 id="modal-orgao-nome">
+                    ${orgao.nome}
+                </h2>
+
             </div>
+
         </div>
 
         <div class="modal-orgao-secao">
+
             <h3>Sobre o órgão</h3>
+
             <p>${orgao.descricao}</p>
+
         </div>
 
         <div class="modal-orgao-secao">
+
             <h3>Localização</h3>
+
             <p>${orgao.localizacao}</p>
+
         </div>
 
         <div class="modal-orgao-secao">
+
             <h3>Contatos</h3>
 
             <div class="modal-orgao-contatos">
-                <p><strong>Telefone:</strong> ${orgao.telefone}</p>
-                <p><strong>E-mail:</strong> ${orgao.email}</p>
-                <p><strong>WhatsApp:</strong> ${orgao.whatsapp}</p>
+
+                <p>
+                    <strong>Telefone:</strong>
+                    ${orgao.telefone}
+                </p>
+
+                <p>
+                    <strong>E-mail:</strong>
+                    ${orgao.email}
+                </p>
+
+                <p>
+                    <strong>WhatsApp:</strong>
+                    ${orgao.whatsapp}
+                </p>
+
             </div>
 
             <div class="modal-orgao-acoes">
-                <a href="tel:${orgao.telefone.replace(/\D/g, '')}">Ligar</a>
-                <a href="mailto:${orgao.email}">Enviar e-mail</a>
-                <a href="https://wa.me/55${orgao.whatsapp}" target="_blank" rel="noopener noreferrer">Enviar mensagem</a>
+
+                <a href="#" aria-disabled="true" onclick="return false">
+                    Ligar
+                </a>
+
+                <a href="#" aria-disabled="true" onclick="return false">
+                    Enviar e-mail
+                </a>
+
+                <a
+                    href="#" aria-disabled="true" onclick="return false"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Enviar mensagem
+                </a>
+
             </div>
+
         </div>
     `;
 
     modal.classList.add("ativo");
+
     modal.setAttribute("aria-hidden", "false");
+
     fecharModal.focus();
 }
 
 function fecharJanelaModal() {
+
     modal.classList.remove("ativo");
+
     modal.setAttribute("aria-hidden", "true");
 }
 
-campoPesquisa.addEventListener("input", carregarOrgaos);
+campoPesquisa.addEventListener("beforeinput", function (event) {
 
-filtrosCategoria.forEach(filtro => {
-    filtro.addEventListener("change", carregarOrgaos);
+    if (event.isComposing || !event.data) {
+        return;
+    }
+
+    if (/[^\p{L}\p{M}0-9 -]/u.test(event.data)) {
+
+        event.preventDefault();
+        return;
+    }
+
+    const inicio = this.selectionStart;
+    const fim = this.selectionEnd;
+
+    const novoValor =
+        this.value.slice(0, inicio) +
+        event.data +
+        this.value.slice(fim);
+
+    if (novoValor.startsWith(" ")) {
+
+        event.preventDefault();
+    }
 });
 
-document.getElementById("limpar-filtros").addEventListener("click", () => {
-    campoPesquisa.value = "";
+campoPesquisa.addEventListener("input", function (event) {
 
-    filtrosCategoria.forEach(filtro => {
-        filtro.checked = false;
-    });
+    if (event.isComposing) {
+        return;
+    }
+
+    const valorAnterior = this.value;
+    const posicao = this.selectionStart;
+
+    const valorFiltrado = filtrarPesquisa(valorAnterior);
+
+    if (valorAnterior !== valorFiltrado) {
+
+        const novaPosicao = filtrarPesquisa(
+            valorAnterior.slice(0, posicao)
+        ).length;
+
+        this.value = valorFiltrado;
+
+        this.setSelectionRange(
+            novaPosicao,
+            novaPosicao
+        );
+    }
 
     carregarOrgaos();
 });
 
+campoPesquisa.addEventListener("compositionend", function () {
+
+    this.value = filtrarPesquisa(this.value);
+
+    carregarOrgaos();
+});
+
+filtrosCategoria.forEach(filtro => {
+
+    filtro.addEventListener(
+        "change",
+        carregarOrgaos
+    );
+});
+
+document.getElementById("limpar-filtros")
+    .addEventListener("click", () => {
+
+        campoPesquisa.value = "";
+
+        filtrosCategoria.forEach(filtro => {
+
+            filtro.checked = false;
+        });
+
+        carregarOrgaos();
+    });
+
 listaOrgaos.addEventListener("click", event => {
-    const botao = event.target.closest(".btn-detalhes-orgao");
+
+    const botao = event.target.closest(
+        ".btn-detalhes-orgao"
+    );
 
     if (botao) {
+
         abrirModal(botao.dataset.orgaoId);
     }
 });
 
-fecharModal.addEventListener("click", fecharJanelaModal);
+fecharModal.addEventListener(
+    "click",
+    fecharJanelaModal
+);
 
 modal.addEventListener("click", event => {
+
     if (event.target === modal) {
+
         fecharJanelaModal();
     }
 });
 
 document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && modal.classList.contains("ativo")) {
+
+    if (
+        event.key === "Escape" &&
+        modal.classList.contains("ativo")
+    ) {
+
         fecharJanelaModal();
     }
 });
 
 function carregarAvatarUsuario() {
-    const emailLogado = sessionStorage.getItem("usuarioLogado");
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-    const usuario = usuarios.find(item => item.email === emailLogado);
 
-    const iniciaisElemento = document.getElementById("iniciais-usuario");
+    const emailLogado =
+        sessionStorage.getItem("usuarioLogado");
 
-    if (!iniciaisElemento) return;
+    const usuarios =
+        JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    const usuario = usuarios.find(
+        item => item.email === emailLogado
+    );
+
+    const iniciaisElemento =
+        document.getElementById("iniciais-usuario");
+
+    if (!iniciaisElemento) {
+        return;
+    }
 
     if (usuario && usuario.nome) {
+
         const iniciais = usuario.nome
             .trim()
             .split(/\s+/)
@@ -252,10 +397,21 @@ function carregarAvatarUsuario() {
             .join("");
 
         iniciaisElemento.textContent = iniciais;
+
     } else {
+
         iniciaisElemento.textContent = "U";
     }
 }
 
 carregarOrgaos();
+
 carregarAvatarUsuario();
+
+const orgaoSelecionado =
+    new URLSearchParams(location.search).get("id");
+
+if (orgaoSelecionado) {
+
+    abrirModal(orgaoSelecionado);
+}
