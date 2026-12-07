@@ -1,72 +1,150 @@
-const formulario = document.getElementById("form-login");
-const identificador = document.getElementById("identificador");
-const senha = document.getElementById("senha");
-const mostrarSenha = document.getElementById("mostrar-senha");
+const detalhes = document.getElementById("detalhes");
 
-function encontrarUsuario(valor) {
-    const usuariosSalvos = localStorage.getItem("usuarios");
+const idOcorrencia =
+    new URLSearchParams(location.search).get("id") ||
+    localStorage.getItem("ocorrenciaSelecionada");
 
-    if (!usuariosSalvos) {
-        return null;
-    }
+const ocorrenciasSalvas =
+    localStorage.getItem("ocorrencias") ||
+    JSON.stringify(window.DadosPesquisa.ocorrencias);
 
-    let usuarios;
+const nomesCategorias = {
+    "infraestrutura": "Infraestrutura viária",
+    "saneamento": "Saneamento e drenagem",
+    "meio-ambiente": "Meio ambiente (legado)",
+    "iluminacao-publica": "Iluminação pública",
+    "transporte": "Infraestrutura de transporte",
+    "limpeza-urbana": "Limpeza urbana",
+    "espacos-publicos": "Conservação de espaços públicos",
+    "outros": "Outros (legado)"
+};
+
+const nomesStatus = {
+    "pendente": "Pendente",
+    "em-analise": "Em análise",
+    "encaminhada": "Encaminhada",
+    "em-andamento": "Em andamento",
+    "resolvida": "Resolvida",
+    "recusada": "Recusada"
+};
+
+if (!idOcorrencia || !ocorrenciasSalvas) {
+
+    detalhes.innerHTML = `
+        <div class="mensagem-erro">
+            <h1>Ocorrência não encontrada</h1>
+
+            <p>
+                Não foi possível encontrar os dados desta ocorrência.
+            </p>
+        </div>
+    `;
+
+} else {
+
+    let ocorrencias = [];
 
     try {
-        usuarios = JSON.parse(usuariosSalvos);
+
+        const dados = JSON.parse(ocorrenciasSalvas);
+
+        ocorrencias = Array.isArray(dados) ? dados : [];
+
     } catch {
-        return null;
+
+        ocorrencias = [];
     }
 
-    if (!Array.isArray(usuarios)) {
-        return null;
-    }
+    const ocorrencia = ocorrencias.find(function (item) {
 
-    const valorNormalizado = valor.trim().toLowerCase();
-    const cpfNormalizado = valor.replace(/\D/g, "");
+        return String(item.id) === String(idOcorrencia);
 
-    return usuarios.find(function (usuario) {
-        return (
-            usuario.email.toLowerCase() === valorNormalizado ||
-            (cpfNormalizado.length === 11 && String(usuario.cpf || "").replace(/\D/g, "") === cpfNormalizado)
-        );
     });
-}
 
-formulario.addEventListener("submit", function (event) {
-    event.preventDefault();
+    if (!ocorrencia || (ocorrencia.status === "recusada" && !AP.ehAutor(ocorrencia) && !AP.administrativo())) {
 
-    const valorIdentificador = identificador.value.trim();
-    const valorSenha = senha.value;
+        detalhes.innerHTML = `
+            <div class="mensagem-erro">
+                <h1>Ocorrência não encontrada</h1>
 
-    const usuario = encontrarUsuario(valorIdentificador);
+                <p>
+                    Não foi possível encontrar os dados desta ocorrência.
+                </p>
+            </div>
+        `;
 
-    if (!usuario) {
-        alert("Conta não cadastrada.");
-        return;
-    }
-
-    if (valorSenha !== usuario.senha) {
-        alert("Informações incorretas ou inválidas.");
-        return;
-    }
-
-    sessionStorage.setItem("usuarioLogado", usuario.email);
-
-
-    alert("Login realizado com sucesso!");
-
-    window.location.href = AP.destino(usuario);
-});
-
-mostrarSenha.addEventListener("click", function () {
-    if (senha.type === "password") {
-        senha.type = "text";
-        mostrarSenha.src = "../img/olhoaberto.png";
-        mostrarSenha.alt = "Ocultar senha";
     } else {
-        senha.type = "password";
-        mostrarSenha.src = "../img/olhofechado.png";
-        mostrarSenha.alt = "Mostrar senha";
+
+        const primeiraFoto =
+            ocorrencia.fotos &&
+            ocorrencia.fotos.length > 0
+                ? ocorrencia.fotos[0]
+                : "";
+
+        const artigo = document.createElement("article");
+
+        artigo.className = "detalhes-card";
+
+        if (primeiraFoto) {
+
+            const imagem = document.createElement("img");
+
+            imagem.src = primeiraFoto;
+
+            imagem.className = "detalhes-imagem";
+
+            imagem.alt = ocorrencia.titulo;
+
+            artigo.appendChild(imagem);
+        }
+
+        const titulo = document.createElement("h1");
+
+        titulo.textContent = ocorrencia.titulo;
+
+        artigo.appendChild(titulo);
+
+        function adicionarInformacao(rotulo, valor) {
+
+            const paragrafo = document.createElement("p");
+
+            const destaque = document.createElement("strong");
+
+            destaque.textContent = rotulo + ": ";
+
+            paragrafo.appendChild(destaque);
+
+            paragrafo.appendChild(
+                document.createTextNode(valor)
+            );
+
+            artigo.appendChild(paragrafo);
+        }
+
+        adicionarInformacao(
+            "Categoria",
+            nomesCategorias[ocorrencia.categoria] || "Outros"
+        );
+
+        adicionarInformacao(
+            "Localização",
+            ocorrencia.local || "Não informada"
+        );
+
+        adicionarInformacao(
+            "Descrição",
+            ocorrencia.descricao || "Não informada"
+        );
+
+        adicionarInformacao(
+            "Status",
+            nomesStatus[ocorrencia.status] || "Pendente"
+        );
+
+        adicionarInformacao("Protocolo", ocorrencia.protocolo || "Não informado");
+        if (ocorrencia.orgao) adicionarInformacao("Órgão responsável", ocorrencia.orgao);
+        if (ocorrencia.status === "recusada" && (AP.ehAutor(ocorrencia) || AP.administrativo())) adicionarInformacao("Justificativa", ocorrencia.justificativa || "Não informada");
+
+        detalhes.replaceChildren(artigo);
     }
-});
+}
