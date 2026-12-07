@@ -45,12 +45,14 @@ let carregandoFoto = false;
 let versaoFoto = 0;
 
 const nomesCategorias = {
-    "infraestrutura": "Infraestrutura",
-    "meio-ambiente": "Meio ambiente",
+    "infraestrutura": "Infraestrutura viária",
+    "saneamento": "Saneamento e drenagem",
+    "meio-ambiente": "Meio ambiente (legado)",
     "iluminacao-publica": "Iluminação pública",
-    "transporte": "Transporte",
+    "transporte": "Infraestrutura de transporte",
     "limpeza-urbana": "Limpeza urbana",
-    "outros": "Outros"
+    "espacos-publicos": "Conservação de espaços públicos",
+    "outros": "Outros (legado)"
 };
 
 function gerarId() {
@@ -819,9 +821,9 @@ formulario.addEventListener("submit", function (event) {
 
     const dados = obterDadosFormulario();
 
-    if (!dados.categoria) {
+    if (!Object.hasOwn(AP.categorias, dados.categoria)) {
 
-        alert("Selecione uma categoria.");
+        alert("Selecione uma categoria válida.");
 
         categoria.focus();
 
@@ -902,14 +904,15 @@ formulario.addEventListener("submit", function (event) {
 
         const novaOcorrencia = {
             id: proximoNumero,
-            protocolo: `AP-${String(Date.now()).slice(-8)}`,
+            protocolo: AP.protocolo(ocorrencias),
+            municipio: "Macapá",
             categoria: dados.categoria,
             titulo: dados.titulo,
             local: dados.local,
             descricao: dados.descricao,
             fotos: [fotoSelecionada],
             data,
-            status: "registrada",
+            status: "pendente",
             autor: usuario.nome,
             usuarioEmail: usuario.email
         };
